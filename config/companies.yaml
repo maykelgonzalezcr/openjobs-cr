@@ -1,0 +1,37 @@
+# config/companies.yaml
+# Empresas a seguir. Los tokens salen de las URLs de evidencia.
+# Antes de usar cada una, verifica que el endpoint responda y guarda la respuesta como fixture.
+
+companies:
+  # --- Greenhouse ---
+  - {name: Encora,              ats: greenhouse,      token: encora10}
+  - {name: Greenlight Consulting, ats: greenhouse,    token: greenlightconsulting}
+  - {name: SingleStore,         ats: greenhouse,      token: singlestore-indeed}  # tablero raro: confirmar el principal
+  - {name: dbt Labs,            ats: greenhouse,      token: dbtlabsinc}
+  - {name: Wrike,               ats: greenhouse,      token: wrike}
+  - {name: EBANX,               ats: greenhouse,      token: ebanx}
+  - {name: Cloudbeds,           ats: greenhouse,      token: cloudbedsthirdpartyboard}
+  - {name: Seamless.AI,         ats: greenhouse,      token: seamlessai}
+  - {name: Acquia,              ats: greenhouse,      token: acquia}
+  - {name: Datacor,             ats: greenhouse,      token: datacor}
+  - {name: Karat,               ats: greenhouse,      token: interviewengineering}
+  - {name: Factored,            ats: greenhouse,      token: factored}
+  # Elastic: el tablero encontrado es de referidos; buscar el principal antes de agregarlo.
+
+  # --- Lever ---
+  - {name: Bluelight Consulting, ats: lever,          token: bluelightconsulting}
+  - {name: 3Pillar Global,      ats: lever,           token: 3pillarglobal}
+  - {name: Backcountry (CSC Generation), ats: lever,  token: cscgeneration-2}
+  - {name: TreviPay,            ats: lever,           token: trevipay}
+  - {name: FreeBalance,         ats: lever,           token: freebalance.com}
+
+  # --- SmartRecruiters ---
+  - {name: Experian,            ats: smartrecruiters, token: Experian}
+  - {name: ServiceNow,          ats: smartrecruiters, token: ServiceNow}
+  - {name: Visa,                ats: smartrecruiters, token: Visa}
+
+  # --- Recruitee ---
+  - {name: First Factory,       ats: recruitee,       token: firstfactory}
+
+  # --- Ashby ---
+  # Ningún token confirmado todavía. Agregar cuando se verifique uno.

@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# Data and databases (never in the public repo)
+data/
+reports/
+*.db
+*.db-*
+*.sqlite*
+
+# Personal data (LinkedIn export, applications)
+*.csv
+.env
+.env.*
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Personal instructions for Claude Code
+CLAUDE.md

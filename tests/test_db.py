@@ -87,3 +87,13 @@ def test_changed_job_is_updated(conn):
 
     title = conn.execute("SELECT title FROM jobs WHERE source_job_id = '1'").fetchone()[0]
     assert title == "Senior Data Engineer"
+
+
+def test_location_match_is_saved(conn):
+    company_id = upsert_company(conn, EBANX)
+    job = make_job("1").model_copy(update={"location_match": "latam"})
+
+    save_jobs(conn, [job], company_id, now=TODAY)
+
+    saved = conn.execute("SELECT location_match FROM jobs WHERE source_job_id = '1'").fetchone()[0]
+    assert saved == "latam"

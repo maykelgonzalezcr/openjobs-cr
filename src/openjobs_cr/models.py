@@ -8,6 +8,9 @@ from pydantic import BaseModel, HttpUrl, StringConstraints, field_validator
 # Supported recruiting systems. Add a name here when its connector is built.
 Ats = Literal["greenhouse", "lever", "ashby", "smartrecruiters", "recruitee"]
 
+# Why a job passed the Costa Rica filter (see filters.py).
+LocationMatch = Literal["cr", "latam", "ambiguous"]
+
 # Text with surrounding spaces removed that cannot end up empty.
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -36,6 +39,7 @@ class Job(BaseModel):
     description_text: str | None = None
     department: str | None = None
     published_at: datetime | None = None
+    location_match: LocationMatch | None = None
 
     @field_validator("published_at")
     @classmethod

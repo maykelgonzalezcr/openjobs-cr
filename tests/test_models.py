@@ -37,6 +37,7 @@ def test_job_optional_fields_default_to_none():
     assert job.description_text is None
     assert job.department is None
     assert job.published_at is None
+    assert job.location_match is None
 
 
 def test_job_title_is_stripped():

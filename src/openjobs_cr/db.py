@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS jobs (
   description_text TEXT,
   department TEXT,
   published_at TEXT,
+  location_match TEXT,
   first_seen TEXT NOT NULL,
   last_seen TEXT NOT NULL,
   closed_at TEXT,
@@ -64,10 +65,10 @@ RETURNING id
 UPSERT_JOB = """
 INSERT INTO jobs (
   source, source_job_id, company_id, title, location_raw, country, remote_type,
-  url, description_text, department, published_at, first_seen, last_seen
+  url, description_text, department, published_at, location_match, first_seen, last_seen
 ) VALUES (
   :source, :source_job_id, :company_id, :title, :location_raw, :country, :remote_type,
-  :url, :description_text, :department, :published_at, :now, :now
+  :url, :description_text, :department, :published_at, :location_match, :now, :now
 )
 ON CONFLICT (source, source_job_id) DO UPDATE SET
   company_id = excluded.company_id,
@@ -79,6 +80,7 @@ ON CONFLICT (source, source_job_id) DO UPDATE SET
   description_text = excluded.description_text,
   department = excluded.department,
   published_at = excluded.published_at,
+  location_match = excluded.location_match,
   last_seen = excluded.last_seen
 """
 
@@ -118,5 +120,6 @@ def _job_row(job: Job, company_id: int, now: datetime) -> dict:
         "description_text": job.description_text,
         "department": job.department,
         "published_at": job.published_at.isoformat() if job.published_at else None,
+        "location_match": job.location_match,
         "now": now.isoformat(),
     }

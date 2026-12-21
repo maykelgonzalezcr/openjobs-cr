@@ -69,6 +69,7 @@ La lista inicial de empresas está en `config/companies.yaml`.
 | `description_text` | `str \| None` | Sin HTML |
 | `department` | `str \| None` | |
 | `published_at` | `datetime \| None` | En UTC |
+| `location_match` | `Literal["cr","latam","ambiguous"] \| None` | Por qué pasó el filtro; lo pone `filters.py` |
 
 ### 5.2 SQLite
 ```sql
@@ -94,6 +95,7 @@ CREATE TABLE jobs (
   description_text TEXT,
   department TEXT,
   published_at TEXT,
+  location_match TEXT,          -- cr | latam | ambiguous
   first_seen TEXT NOT NULL,
   last_seen TEXT NOT NULL,
   closed_at TEXT,
@@ -144,7 +146,8 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
   6. Está vacía, dice "Remote" sin país, o solo dice San José, Cartago o Belén: es ambigua.
   7. Cualquier otra ("Bogotá"): se descarta.
 - **Vacante inválida:** si una vacante no cumple el modelo `Job` (por ejemplo, llega sin título), se descarta solo esa y queda anotada en `runs`; el resto de la empresa sigue.
-- **Ubicación ambigua:** se guarda con `country = NULL` y se cuenta aparte en el reporte.
+- **Resultado del filtro:** cada vacante que entra guarda en `location_match` por qué entró: `cr` (reglas 1, 2 y 5; además `country = "CR"`), `latam` (regla 3) o `ambiguous` (regla 6). El reporte cuenta cada grupo por separado. Las descartadas no se guardan.
+- **Reglas 5 y 6:** "solo dice" significa que, quitando signos de puntuación y la modalidad (Remote, Hybrid, On-site), el texto no tiene ninguna otra palabra. Por eso "San Jose, CA" no es ambigua: cae en la regla 7.
 - **Horas:** todo se guarda en UTC; el reporte muestra hora de Costa Rica.
 
 ## 7. Uso responsable
@@ -184,7 +187,6 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 ## 11. Decisiones abiertas
 - Nombre final del proyecto (hoy: OpenJobs CR; ya existen otros proyectos llamados "openjobs", incluido un paquete en PyPI).
 - Si el reporte Markdown diario también se publica o queda solo como artefacto de la corrida (la página web sí se publica).
-- Qué `country` llevan las vacantes remotas para LATAM, para no contarlas como ambiguas (se decide en el paso 5).
 - Cómo calcular el encaje con mi perfil (V2).
 
 ## 12. Stack

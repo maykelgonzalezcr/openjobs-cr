@@ -1,0 +1,223 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/ebanx/jobs/8217209003",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 6061134003,
+      "location": {
+        "name": "Costa Rica"
+      },
+      "metadata": [
+        {
+          "id": 6089345003,
+          "name": "Cost Center",
+          "value": "OPERATIONS",
+          "value_type": "single_select"
+        }
+      ],
+      "id": 8217209003,
+      "updated_at": "2026-12-17T09:22:59-05:00",
+      "requisition_id": "3056",
+      "title": "Payments Performance & Operations Specialist",
+      "company_name": "EBANX",
+      "first_published": "2026-12-10T13:32:11-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;EBANX is one of the most successful fintechs to emerge from Latin America — and today, we are building a truly global payments company. Our mission has remained constant from day one: to unlock access and enable companies and consumers to participate in the digital economy, no matter where they are.&lt;br&gt;&lt;br&gt;What started as a bold vision has grown into a platform that connects some of the world’s largest digital businesses with customers across 21 of the fastest-growing markets. We operate where complexity exists — turning local challenges into global opportunities, and building the infrastructure that allows payments to move further, faster, and smarter.&lt;br&gt;&lt;br&gt;We are a team of builders and problem-solvers. We think globally, act with curiosity, and believe diversity of thought is a competitive advantage.&lt;/p&gt;\n&lt;p&gt;As EBANX enters its next phase of hyper growth, we are looking for people who want to shape the future of payments, expand what’s possible, and help connect businesses and consumers across borders.&lt;br&gt;Let’s build what’s next — together.&lt;/p&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p data-pm-slice=&quot;1 3 []&quot;&gt;As a Payment Performance and Operations Specialist, you will be responsible for driving payment performance across Central America and the Caribbean, identifying strategic opportunities to improve approval and conversion rates, building strong relationships within the payments ecosystem, and translating data into actionable insights to support EBANX&#39;s growth in the region.&lt;/p&gt;\n&lt;p data-pm-slice=&quot;1 3 []&quot;&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;What your day-to-day will look like&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul data-spread=&quot;false&quot;&gt;\n&lt;li&gt;\n&lt;p&gt;Own card payment performance across Central America and the Caribbean, monitoring and analyzing key approval rate metrics across acquirers, issuers, BINs, and products;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Conduct in-depth analysis of API responses, ISO messages, and payment segments, including recurring payments, card-on-file transactions, card verification, installments, and pre-authorizations;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Identify optimization opportunities and lead strategic action plans to improve approval and conversion rates at issuer, acquirer, and country levels;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Build and manage strategic relationships with issuing banks, acquirers, and card schemes to drive continuous payment performance improvements;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Design and conduct A/B tests with payment partners, measuring results and validating optimization strategies;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Monitor payment industry trends, emerging technologies, and regional market dynamics, translating opportunities into strategic recommendations;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Partner with Product, Engineering, Fraud Prevention, Data Analytics, Commercial, Merchant Operations, and Business Architecture teams to deliver optimal payment performance for our merchants.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;What you need to shine in this role&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul data-spread=&quot;false&quot;&gt;\n&lt;li&gt;\n&lt;p&gt;Bachelor&#39;s degree in Business, Technology, or a related field;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Previous experience in the payments industry, e-commerce, or related industries;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Solid knowledge of the payments ecosystem across Central America and the Caribbean, including local market dynamics, issuing banks, acquirers, and card schemes;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Strong analytical skills, with the ability to interpret complex datasets and translate them into actionable business insights;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Knowledge of SQL, including writing, reviewing, and joining queries across multiple databases;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Proficiency in Microsoft Excel or Google Sheets;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Strong ownership, autonomy, and a proactive, solution-oriented mindset;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Excellent communication, presentation, negotiation, and stakeholder management skills;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Ability to navigate complex situations and work in a fast-paced, data-driven environment;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Attention to detail and a strong focus on continuous improvement and operational efficiency;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Proficiency in English and Spanish.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;Bonus points if you have&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul data-spread=&quot;false&quot;&gt;\n&lt;li&gt;\n&lt;p&gt;Knowledge of smart routing, fraud prevention solutions, and card scheme authorization products;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Experience with data visualization and analytical tools, such as Tableau and Kibana;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Experience in project management, roadmap planning, and prioritization;&lt;/p&gt;\n&lt;/li&gt;\n&lt;li&gt;\n&lt;p&gt;Portuguese language skills.&lt;/p&gt;\n&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;EBANX offers:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Performance Bonus: &lt;/strong&gt;Annual bonus program based on company results.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Meal Allowance: &lt;/strong&gt;Monthly allowance to support your meals.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Education:&lt;/strong&gt; Financial assistance for undergraduate, graduate, and MBA programs to support your professional growth.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Skills:&lt;/strong&gt; Dedicated budget for courses, certifications, and workshops to encourage continuous learning.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Language Classes:&lt;/strong&gt; Language classes to support your personal and professional development.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Health &amp;amp; Well-being: &lt;/strong&gt;Medical and dental plans with extensive coverage, including support for dependents and wellness programs.&lt;br&gt;&lt;strong&gt;Flexible Work Culture:&lt;/strong&gt; Semi-flexible hours, additional day off on your birthday, and year-end break to support work-life balance.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Well-being Program: &lt;/strong&gt;Access to activities and resources that promote physical and mental health.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Learn more about our &lt;strong&gt;#ebanxlife&lt;/strong&gt; on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/ebanx/mycompany/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt; and &lt;a href=&quot;https://www.instagram.com/ebanxlife/&quot;&gt;Instagram&lt;/a&gt;, and see what it’s like to be part of a global team that breaks barriers, creates opportunities, and celebrates every achievement together.&lt;/p&gt;\n&lt;p&gt;✨ An &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt; career is waiting for you here!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4131320003,
+          "name": "Operations",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4010510003,
+          "name": "EBANX",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/ebanx/jobs/8027546003",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 5900147003,
+      "location": {
+        "name": "San Francisco, CA"
+      },
+      "metadata": [
+        {
+          "id": 6089345003,
+          "name": "Cost Center",
+          "value": "BUSINESS DEVELOPMENT - AMERICAS - STRAT & ENTERP",
+          "value_type": "single_select"
+        }
+      ],
+      "id": 8027546003,
+      "updated_at": "2026-11-27T10:20:12-05:00",
+      "requisition_id": "3003",
+      "title": "Strategic and Enterprise Business Development Manager",
+      "company_name": "EBANX",
+      "first_published": "2026-10-14T16:15:30-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;EBANX is one of the most successful fintechs to emerge from Latin America — and today, we are building a truly global payments company. Our mission has remained constant from day one: to unlock access and enable companies and consumers to participate in the digital economy, no matter where they are.&lt;br&gt;&lt;br&gt;What started as a bold vision has grown into a platform that connects some of the world’s largest digital businesses with customers across 21 of the fastest-growing markets. We operate where complexity exists — turning local challenges into global opportunities, and building the infrastructure that allows payments to move further, faster, and smarter.&lt;br&gt;&lt;br&gt;We are a team of builders and problem-solvers. We think globally, act with curiosity, and believe diversity of thought is a competitive advantage.&lt;/p&gt;\n&lt;p&gt;As EBANX enters its next phase of hyper growth, we are looking for people who want to shape the future of payments, expand what’s possible, and help connect businesses and consumers across borders.&amp;nbsp;Let’s build what’s next — together.&lt;/p&gt;\n&lt;p&gt;We are seeking a &lt;strong&gt;Senior Business Development Manager based in San Francisco, CA&lt;/strong&gt;, who will engage with enterprise-strategic&amp;nbsp; merchants in digital goods, e-commerce, and marketplaces, delivering tailored payment solutions that enhance their global reach. You will be at the forefront of our global expansion strategy, working closely with marketing, operations, and product teams to drive seamless and scalable growth.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Besides striving to conquer the world, your responsibilities will be&lt;/strong&gt;:&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Identify, develop, and close new business opportunities with enterprise merchants, expanding our market presence and revenue.&lt;/li&gt;\n&lt;li&gt;Build and execute strategic plans to penetrate new verticals, regions, and customer segments.&lt;/li&gt;\n&lt;li&gt;Proactively generate leads, conduct market research, and establish relationships with key stakeholders.&lt;/li&gt;\n&lt;li&gt;Drive the adoption of our payment solutions, positioning the company as a preferred partner.&lt;/li&gt;\n&lt;li&gt;Collaborate closely with GTM, product, marketing, merchant success, risk, legal, and finance teams to ensure seamless deal execution and client onboarding.&lt;/li&gt;\n&lt;li&gt;Negotiate contracts, pricing, and service agreements that align with business goals and drive long-term value.&lt;/li&gt;\n&lt;li&gt;Consistently track pipeline progression and performance metrics within Salesforce.com.&lt;/li&gt;\n&lt;li&gt;Provide market insights and feedback to leadership, helping shape business strategies, optimize the sales cycle, and refine go-to-market approaches.&lt;/li&gt;\n&lt;li&gt;Stay ahead of industry trends, competitor movements, and emerging opportunities in the payment ecosystem.&lt;/li&gt;\n&lt;li&gt;Represent the company with professionalism, enthusiasm, and a strong commitment to building strategic partnerships.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;strong&gt;What is essential for the job:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;Proven experience in business development / strategic sales with global enterprise accounts. Experience Payments Industry required.&amp;nbsp;&amp;nbsp;&lt;/li&gt;\n&lt;li&gt;A proven track record of meeting and exceeding business goals is highly valued.&lt;/li&gt;\n&lt;li&gt;Deep knowledge of the merchant payment ecosystem (payment processing solutions, e-commerce platforms), market trends, and customer pain points.&lt;/li&gt;\n&lt;li&gt;Exceptional verbal and written communication skills, with the ability to negotiate and close complex deals and present to senior stakeholders effectively.&lt;/li&gt;\n&lt;li&gt;English language is a must. A secondary language is a plus.&lt;/li&gt;\n&lt;li&gt;Proven ability to identify and generate pipeline and accelerate deals in the pipeline.&lt;/li&gt;\n&lt;li&gt;Analytical mindset with attention to detail, capable of identifying and leveraging data-driven opportunities.&lt;/li&gt;\n&lt;li&gt;Proven experience using Salesforce CRM to manage pipelines, forecast revenue, and drive sales process discipline.&lt;/li&gt;\n&lt;li&gt;Familiarity with HubSpot for campaign tracking, lead nurturing, and marketing-to-sales alignment.&lt;/li&gt;\n&lt;li&gt;Hands-on experience with modern lead generation tools, including AI-powered prospecting platforms (e.g., Apollo, Cognism, Clay, LinkedIn Sales Navigator with AI plug-ins).&lt;/li&gt;\n&lt;li&gt;Ability to translate CRM and data insights into actionable account or territory strategies.&lt;/li&gt;\n&lt;li&gt;Demonstrated hunter mentality — driven by curiosity, persistence, and the thrill of landing net-new logos.&lt;/li&gt;\n&lt;li&gt;Track record of consistently exceeding new logo acquisition targets in competitive or greenfield markets.&lt;/li&gt;\n&lt;li&gt;Self-starter with a proactive, outbound mindset and a passion for building pipeline from scratch and managing multiple priorities and adapting to changing business needs.&lt;/li&gt;\n&lt;li&gt;Exceptional communication, presentation, and persuasion skills.&lt;/li&gt;\n&lt;li&gt;Excellent planning, organization, prioritization, and time management.&lt;/li&gt;\n&lt;li&gt;Must have a valid passport and be willing to travel (up to 50% of the time);&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;EBANX offers:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Performance Bonus: &lt;/strong&gt;Annual bonus program based on company results.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Meal Allowance: &lt;/strong&gt;Monthly allowance to support your meals.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Education:&lt;/strong&gt; Financial assistance for undergraduate, graduate, and MBA programs to support your professional growth.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Skills:&lt;/strong&gt; Dedicated budget for courses, certifications, and workshops to encourage continuous learning.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Language Classes:&lt;/strong&gt; Language classes to support your personal and professional development.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Health &amp;amp; Well-being: &lt;/strong&gt;Medical and dental plans with extensive coverage, including support for dependents and wellness programs.&lt;br&gt;&lt;strong&gt;Flexible Work Culture:&lt;/strong&gt; Semi-flexible hours, additional day off on your birthday, and year-end break to support work-life balance.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Well-being Program: &lt;/strong&gt;Access to activities and resources that promote physical and mental health.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Learn more about our &lt;strong&gt;#ebanxlife&lt;/strong&gt; on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/ebanx/mycompany/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt; and &lt;a href=&quot;https://www.instagram.com/ebanxlife/&quot;&gt;Instagram&lt;/a&gt;, and see what it’s like to be part of a global team that breaks barriers, creates opportunities, and celebrates every achievement together.&lt;/p&gt;\n&lt;p&gt;✨ An &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt; career is waiting for you here!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4135905003,
+          "name": "Commercial Americas",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4010510003,
+          "name": "EBANX",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/ebanx/jobs/7566225003",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 5691517003,
+      "location": {
+        "name": "Buenos Aires | Remote "
+      },
+      "metadata": [
+        {
+          "id": 6089345003,
+          "name": "Cost Center",
+          "value": "PRODUCT",
+          "value_type": "single_select"
+        }
+      ],
+      "id": 7566225003,
+      "updated_at": "2026-11-27T10:20:12-05:00",
+      "requisition_id": "2670",
+      "title": "Product Manager | South Cone",
+      "company_name": "EBANX",
+      "first_published": "2026-01-20T12:35:11-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;p-rich_text_section&quot;&gt;\n&lt;p&gt;At &lt;strong&gt;EBANX&lt;/strong&gt;, we believe barriers were made to be broken. We started our story in Curitiba, Brazil, and today we are a global company, present in more than &lt;strong&gt;29 countries, with offices in Curitiba, São Paulo, Shanghai, Singapore, and Johannesburg&lt;/strong&gt;. In total, we are &lt;strong&gt;700+ &lt;/strong&gt;ebankers spread across the world, connecting companies like &lt;strong&gt;Uber, Netflix, Spotify, TikTok, Canva, Shopee, Meta, and Shein&lt;/strong&gt; to millions of consumers in emerging markets—creating new opportunities and revolutionizing the future of digital payments.&lt;/p&gt;\n&lt;p&gt;Our mission is clear: &lt;strong&gt;to give global access to everyone&lt;/strong&gt;. We are guided by the motto &lt;strong&gt;#TamoJunto&lt;/strong&gt;, which translates into four key pillars: &lt;strong&gt;Shape Tomorrow, Evolve Fast, Make It Happen, and Unlock The World.&lt;/strong&gt;&lt;/p&gt;\n&lt;p&gt;If you want to be part of a global company with accelerated growth that is shaping the future of digital payments, EBANX is the place for you.&lt;/p&gt;\n&lt;p&gt;At EBANX’s Product team you don’t just create features. You develop user-centered solutions that transform the experience of millions of consumers and global companies. Every product decision you make has a real impact on the future of digital payments, combining strategic vision, innovation, and collaboration to make our work truly &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt;.&lt;/p&gt;\n&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;As a &lt;strong data-stringify-type=&quot;bold&quot;&gt;Product Manager&lt;/strong&gt; you will be responsible for the strategy, performance, and evolution of EBANX’s local payment solutions in the South Cone region. You will act as the owner of the product — defining its vision, driving its adoption, and ensuring its success in the market. This is a high-impact role that combines product strategy, commercial alignment, discovery, and delivery execution.You&#39;ll lead the expansion and optimization of our local payment solutions in Argentina, Chile, Uruguay, Paraguay, and Bolivia, connecting the dots between merchant needs, business priorities, and market opportunities. You will work at the intersection of strategy and execution, owning the product from discovery to adoption, ensuring EBANX continues to lead in the digital payments landscape.&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&amp;nbsp;&lt;/div&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Your day-to-day impact:&lt;/strong&gt;&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Define the product vision and long-term strategy for payment solutions in the South Cone region, aligned with merchant needs and EBANX’s strategic goals;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Act as the voice of the product across the organization, connecting local market dynamics with global product direction;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Lead product discoveries to deeply understand customer pain points, competitive landscape, and opportunities for innovation;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Partner with commercial, operations, finance, marketing, legal, and engineering to develop and deliver scalable, compliant and high-impact solutions;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Manage the full product lifecycle, from ideation and discovery to go-to-market, enablement, and post-launch iteration;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Develop the go-to-market strategy for new features or payment methods, including training, positioning, and performance tracking;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Monitor product performance (TPV, revenue, costs, margins) and identify levers for growth, optimization, and differentiation;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Build business cases to prioritize initiatives and support strategic decision-making;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Must-haves to shine in this role:&lt;/strong&gt;&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Proven experience in&amp;nbsp;&lt;strong data-stringify-type=&quot;bold&quot;&gt;product management or product strategy&lt;/strong&gt;, ideally in&amp;nbsp;&lt;strong data-stringify-type=&quot;bold&quot;&gt;payments, fintech, or high-growth tech companies&lt;/strong&gt;;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Solid understanding of the&amp;nbsp;&lt;strong data-stringify-type=&quot;bold&quot;&gt;payment ecosystem&lt;/strong&gt;&amp;nbsp;(issuers, acquirers, APMs, schemes, PSPs, settlement, FX, regulations);&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Strong business acumen — ability to connect product decisions to revenue, cost efficiency, and market impact;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Fluent in English and Spanish; Portuguese is a plus;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Experience working cross-functionally in a global and multicultural environment;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Hands-on experience with product discovery, market research, stakeholder alignment, and backlog management;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Excellent communication and collaboration skills to drive consensus and influence across teams;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;div class=&quot;p-rich_text_section&quot;&gt;&lt;strong data-stringify-type=&quot;bold&quot;&gt;Bonus points if you have:&lt;/strong&gt;&lt;/div&gt;\n&lt;ul class=&quot;p-rich_text_list p-rich_text_list__bullet p-rich_text_list--nested&quot; data-stringify-type=&quot;unordered-list&quot; data-list-tree=&quot;true&quot; data-indent=&quot;0&quot; data-border=&quot;0&quot;&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Experience leading local payment strategy in Latin American markets, especially in the South Cone region;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Deep knowledge of payments ecosystem in LATAM;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Ability to translate complexity into clarity — whether in a sales pitch, a product doc, or a roadmap update;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Track record of successfully launching and scaling payment solutions;&lt;/li&gt;\n&lt;li data-stringify-indent=&quot;0&quot; data-stringify-border=&quot;0&quot;&gt;Passion for digital commerce, innovation, and building products that solve real merchant problems;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;h3&gt;&lt;strong&gt;EBANX offers:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Performance Bonus: &lt;/strong&gt;Annual bonus program based on company results.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Education:&lt;/strong&gt; Financial assistance for undergraduate, graduate, and MBA programs to support your professional growth.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Skills:&lt;/strong&gt; Dedicated budget for courses, certifications, and workshops to encourage continuous learning.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Language Classes:&lt;/strong&gt; Language classes to support your personal and professional development.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Health &amp;amp; Well-being: &lt;/strong&gt;Medical and dental plans with extensive coverage, including support for dependents and wellness programs.&lt;br&gt;&lt;strong&gt;Flexible Work Culture:&lt;/strong&gt; Semi-flexible hours, additional day off on your birthday, and year-end break to support work-life balance.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Well-being Program: &lt;/strong&gt;Access to activities and resources that promote physical and mental health.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&lt;span style=&quot;color: rgb(255, 255, 255);&quot;&gt;#LI-TC1&lt;/span&gt;&lt;/p&gt;\n&lt;p&gt;Learn more about our &lt;strong&gt;#ebanxlife&lt;/strong&gt; on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/ebanx/mycompany/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt; and &lt;a href=&quot;https://www.instagram.com/ebanxlife/&quot;&gt;Instagram&lt;/a&gt;, and see what it’s like to be part of a global team that breaks barriers, creates opportunities, and celebrates every achievement together.&lt;/p&gt;\n&lt;p&gt;✨ An &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt; career is waiting for you here!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4117505003,
+          "name": "Product",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4010510003,
+          "name": "EBANX",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/ebanx/jobs/7801102003",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": false
+        }
+      ],
+      "internal_job_id": 5793537003,
+      "location": {
+        "name": "Curitiba | On-site"
+      },
+      "metadata": [
+        {
+          "id": 6089345003,
+          "name": "Cost Center",
+          "value": "SOFTWARE ENGINEERING",
+          "value_type": "single_select"
+        }
+      ],
+      "id": 7801102003,
+      "updated_at": "2026-11-27T10:20:12-05:00",
+      "requisition_id": "2915",
+      "title": " Senior Software Engineer",
+      "company_name": "EBANX",
+      "first_published": "2026-07-10T11:13:44-04:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;EBANX is one of the most successful fintechs to emerge from Latin America — and today, we are building a truly global payments company. Our mission has remained constant from day one: to unlock access and enable companies and consumers to participate in the digital economy, no matter where they are.&lt;br&gt;&lt;br&gt;What started as a bold vision has grown into a platform that connects some of the world’s largest digital businesses with customers across 21 of the fastest-growing markets. We operate where complexity exists — turning local challenges into global opportunities, and building the infrastructure that allows payments to move further, faster, and smarter.&lt;br&gt;&lt;br&gt;We are a team of builders and problem-solvers. We think globally, act with curiosity, and believe diversity of thought is a competitive advantage.&lt;/p&gt;\n&lt;p&gt;As EBANX enters its next phase of hyper growth, we are looking for people who want to shape the future of payments, expand what’s possible, and help connect businesses and consumers across borders.&lt;br&gt;Let’s build what’s next — together.&lt;/p&gt;\n&lt;p&gt;At EBANX’s Engineering team, you don’t just write code. You turn ideas into scalable solutions that ensure excellence and reliability for millions of global transactions. Every line of code contributes to the digital payments revolution, combining innovation, collaboration, and real impact to make our work truly &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt;.&lt;/p&gt;\n&lt;p class=&quot;p1&quot;&gt;&lt;strong&gt;As an EBANX Senior developer you will be responsible for:&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;ul1&quot;&gt;\n&lt;li class=&quot;li1&quot;&gt;Writing and testing code in an incremental, agile and well-documented way;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Doing thorough code-reviews and help your teammates with complex designs and architectural decisions;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Testing and following your code to production continuously;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Developing new tools to help facilitate all of your team&#39;s work;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Interacting with colleagues from different departments like Product, Finance, Risk and Business Development;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Working on strategic projects for EBANX;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Evolving and deciding the future of our payments platform;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;A system of high availability (+ 99.9%) and with high throughput (100+ TPS), written in PHP, JAVA, and MySQL (yes, it is possible :smile:). Don&#39;t know PHP or JAVA? No problems, the important thing is to master the basics!&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p class=&quot;p1&quot;&gt;&lt;strong&gt;What is indispensable for the job?&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;ul1&quot;&gt;\n&lt;li class=&quot;li1&quot;&gt;Experience designing, implementing and deploying software solutions to production; the stack is not relevant, we are ready to teach it to new teammates if necessary;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Interest in subjects such as data structures, concurrency, persistence and distributed systems;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Expertise in git or any other collaborative version control system;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;A vision for software quality, evolution of systems, decomposition of problems and abstractions;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;A great ability to learn new practices, technologies, programming languages and absorbing engineering culture;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p class=&quot;p1&quot;&gt;&lt;strong&gt;What would we love to see?&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;ul1&quot;&gt;\n&lt;li class=&quot;li1&quot;&gt;Passion for software, you go to sleep and wake up thinking about how to make that part of the system more elegant or efficient;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;English communication skills, we have customers from all around the world and it is commonplace for us to speak and write English when helping, supporting and writing specifications with them;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Software development expertise in any complementary area to our core business, such as: data warehouses, specialized development platforms, infrastructure automation, services provisioning, real-time systems, fault tolerant systems and mission critical systems;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Experience with deploying to and monitoring a cloud infrastructure especially AWS.&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Experience with computer networks, latency, package loss, routing optimization, monitoring and problem solving;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Full knowledge of SQL and relational databases;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Test driven development: you don&#39;t even remember how to code without a very extensive test coverage; You often write the tests first and then the code.&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Expertise in at least one functional or logic programming language -- besides SQL ;)&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Comfortable with challenges of concurrency problems and has already worked in distributed and asynchronous systems;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Knowledge of data replication and conciliation;&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p class=&quot;p1&quot;&gt;&lt;strong&gt;What are we going to offer so you can do an amazing job?&lt;/strong&gt;&lt;/p&gt;\n&lt;ul class=&quot;ul1&quot;&gt;\n&lt;li class=&quot;li1&quot;&gt;Sustainable work pace: 40 hours a week of an accelerated but not frenetic rhythm - no marathons or sleepless nights; The focus is on working smarter;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;The best tools money can buy so you can be productive in your work; (Macbook, Jetbrains licenses, Slack, Github, TravisCI, NewRelic, DataDog, ElasticSearch, Kibana, Tableau amongst others);&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Deep and fast code reviews for any of your pull requests - You will also do a lot of them :)&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Constant discussions about our practices and systems, everybody that wants to speak out is always heard and we are always open to new ideas, practices and tools;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;You will be free to dedicate part of your time to improve our systems and implement quality features that make us more efficient or less error prone;&lt;/li&gt;\n&lt;li class=&quot;li1&quot;&gt;Frequent, fair and transparent performance evaluations - all developers are evaluated with the same system and have access to the same career development opportunities&lt;/li&gt;\n&lt;/ul&gt;\n&lt;h3&gt;&lt;strong&gt;EBANX offers:&lt;/strong&gt;&lt;/h3&gt;\n&lt;ul&gt;\n&lt;li&gt;&lt;strong&gt;Performance Bonus: &lt;/strong&gt;Annual bonus program based on company results.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Meal Allowance: &lt;/strong&gt;Monthly allowance to support your meals.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Education:&lt;/strong&gt; Financial assistance for undergraduate, graduate, and MBA programs to support your professional growth.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;EBANX Skills:&lt;/strong&gt; Dedicated budget for courses, certifications, and workshops to encourage continuous learning.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Language Classes:&lt;/strong&gt; Language classes to support your personal and professional development.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Health &amp;amp; Well-being: &lt;/strong&gt;Medical and dental plans with extensive coverage, including support for dependents and wellness programs.&lt;br&gt;&lt;strong&gt;Flexible Work Culture:&lt;/strong&gt; Semi-flexible hours, additional day off on your birthday, and year-end break to support work-life balance.&lt;/li&gt;\n&lt;li&gt;&lt;strong&gt;Well-being Program: &lt;/strong&gt;Access to activities and resources that promote physical and mental health.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;&amp;nbsp;&lt;/p&gt;\n&lt;p&gt;Learn more about our &lt;strong&gt;#ebanxlife&lt;/strong&gt; on&amp;nbsp;&lt;a href=&quot;https://www.linkedin.com/company/ebanx/mycompany/?viewAsMember=true&quot;&gt;LinkedIn&lt;/a&gt; and &lt;a href=&quot;https://www.instagram.com/ebanxlife/&quot;&gt;Instagram&lt;/a&gt;, and see what it’s like to be part of a global team that breaks barriers, creates opportunities, and celebrates every achievement together.&lt;/p&gt;\n&lt;p&gt;✨ An &lt;strong&gt;Out Of The Ordinary&lt;/strong&gt; career is waiting for you here!&lt;/p&gt;",
+      "departments": [
+        {
+          "id": 4065772003,
+          "name": "Software Engineering",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 4010510003,
+          "name": "EBANX",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null
+    }
+  ],
+  "meta": {
+    "total": 4
+  }
+}

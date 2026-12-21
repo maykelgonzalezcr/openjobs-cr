@@ -143,6 +143,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
   5. Solo dice Heredia, Alajuela o Escazú: entra.
   6. Está vacía, dice "Remote" sin país, o solo dice San José, Cartago o Belén: es ambigua.
   7. Cualquier otra ("Bogotá"): se descarta.
+- **Vacante inválida:** si una vacante no cumple el modelo `Job` (por ejemplo, llega sin título), se descarta solo esa y queda anotada en `runs`; el resto de la empresa sigue.
 - **Ubicación ambigua:** se guarda con `country = NULL` y se cuenta aparte en el reporte.
 - **Horas:** todo se guarda en UTC; el reporte muestra hora de Costa Rica.
 

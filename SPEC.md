@@ -57,7 +57,7 @@ La lista inicial de empresas está en `config/companies.yaml`.
 
 ### 4.1 Cobertura y límites
 - **Descubrimiento:** ninguna API lista todas las empresas de un ATS; cada token hay que encontrarlo. En el MVP se buscan a mano (búsquedas `site:job-boards.greenhouse.io "Costa Rica"` y equivalentes, CINDEJobs, bolsa de empleo de CPIC) y se confirman en la página oficial de empleos de cada empresa.
-- **Sesgo de cobertura:** el proyecto cubre bien startups y empresas tech medianas. Muchas corporaciones grandes en Costa Rica usan Workday, SuccessFactors, Taleo o iCIMS, que no tienen una API pública documentada para listar vacantes; quedan fuera del MVP y solo podrían entrar desde V2 como fuente HTML que cumpla la sección 7.
+- **Sesgo de cobertura:** el proyecto cubre bien startups y empresas tech medianas. Muchas corporaciones grandes en Costa Rica usan Workday, SuccessFactors, Taleo o iCIMS, que no tienen una API pública documentada para listar vacantes; quedan fuera del MVP. Workday es el hueco más grande y se considera para V2 (ver sección 8).
 - **Modalidad:** varios ATS no indican si la vacante es remota; en esos casos `remote_type` queda en `unknown`.
 
 ## 5. Modelo de datos
@@ -158,7 +158,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - **Horas:** todo se guarda en UTC; el reporte muestra hora de Costa Rica.
 
 ## 7. Uso responsable
-- **Primero, APIs públicas documentadas.** Leer HTML se permite solo si: (a) el `robots.txt` lo permite; (b) los términos de uso no lo prohíben; (c) no requiere login; (d) hay pausas y un User-Agent identificable; (e) solo se guardan datos de la vacante, nunca datos personales; (f) la web enlaza a la publicación original. LinkedIn queda excluido. Cada fuente HTML nueva se revisa y aprueba por separado, y no entra antes de V2.
+- **Primero, APIs públicas documentadas.** Leer HTML, sitemaps o endpoints JSON no documentados (los que usa la propia página, como el de Workday) se permite solo si: (a) el `robots.txt` lo permite; (b) los términos de uso no lo prohíben; (c) no requiere login; (d) hay pausas y un User-Agent identificable; (e) solo se guardan datos de la vacante, nunca datos personales; (f) la web enlaza a la publicación original. LinkedIn queda excluido. Cada fuente de este tipo se revisa y aprueba por separado (en Workday, empresa por empresa), y no entra antes de V2.
 - **La descripción no se republica.** `description_text` se guarda solo en la base privada para análisis (habilidades en V2). La web muestra datos mínimos y el enlace a la fuente.
 - Una corrida al día, con pausa entre empresas y un User-Agent identificable. Cada empresa recibe una consulta, salvo que su API pagine o exija pedir el detalle por vacante; en ese caso también hay pausa entre llamadas.
 - El repo público no contiene datos personales ni la base `.db`.
@@ -167,7 +167,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 | Versión | Incluye |
 | --- | --- |
 | **MVP** | Conectores de Greenhouse, Lever, SmartRecruiters y Recruitee (Ashby si se verifica un token), `Job`, SQLite, carga idempotente, filtro CR, tabla `runs`, reporte Markdown, tests con fixtures, CI y corrida diaria en GitHub Actions, base en un repo privado, página web simple en GitHub Pages |
-| **V2** | Habilidades por vacante, encaje con mi perfil, import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada |
+| **V2** | Habilidades por vacante, encaje con mi perfil, import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada, conector de Workday (primero el sitemap que cada empresa publica para robots; si no alcanza, el endpoint JSON interno), revisando `robots.txt` y términos de cada empresa |
 | **V3** | Dashboard público completo, tendencias mensuales, librería de conectores publicada en PyPI, cobertura contra el directorio de Zona Franca de PROCOMER |
 
 ## 9. Orden de construcción (MVP)

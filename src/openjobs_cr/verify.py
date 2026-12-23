@@ -1,4 +1,4 @@
-"""Check that each company's token points to the right, non-empty job board."""
+"""Check that each company's token points to an existing, non-empty job board."""
 
 import time
 
@@ -10,7 +10,7 @@ from openjobs_cr.run import CONFIG_PATH, PAUSE_SECONDS, load_companies, make_cli
 
 
 def verify_company(company: Company, client: httpx.Client) -> str:
-    """Return "ok", "not found", "empty", "name mismatch: ..." or "no check yet"."""
+    """Return "not found", "empty", "ok, board: '<name>'" or "no check yet"."""
     if company.ats != "greenhouse":
         return "no check yet"
     try:
@@ -21,15 +21,8 @@ def verify_company(company: Company, client: httpx.Client) -> str:
         raise
     if not fetch_greenhouse(company.token, client).get("jobs"):
         return "empty"
-    if not _same_name(company.name, board.get("name") or ""):
-        return f"name mismatch: board is {board.get('name')!r}"
-    return "ok"
-
-
-def _same_name(ours: str, theirs: str) -> bool:
-    """Loose match: one name contains the other, ignoring case ("EBANX" and "EBANX Ltd")."""
-    ours, theirs = ours.casefold(), theirs.casefold()
-    return bool(theirs) and (ours in theirs or theirs in ours)
+    # The board name is shown, not judged: acquisitions and legal names made the check noisy.
+    return f"ok, board: {board.get('name')!r}"
 
 
 def main() -> None:

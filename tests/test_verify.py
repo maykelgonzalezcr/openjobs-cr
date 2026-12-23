@@ -6,7 +6,9 @@ from openjobs_cr.verify import verify_company
 EBANX = Company(name="EBANX", ats="greenhouse", token="ebanx")
 
 
-def fake_client(board_status: int = 200, board_name: str = "EBANX", jobs: int = 1) -> httpx.Client:
+def fake_client(
+    board_status: int = 200, greenhouse_name: str = "EBANX", jobs: int = 1
+) -> httpx.Client:
     """A client that never uses the network: it answers for a board and its job list."""
 
     def handler(request: httpx.Request) -> httpx.Response:
@@ -14,7 +16,7 @@ def fake_client(board_status: int = 200, board_name: str = "EBANX", jobs: int = 
             return httpx.Response(board_status)
         if request.url.path.endswith("/jobs"):
             return httpx.Response(200, json={"jobs": [{"id": n} for n in range(jobs)]})
-        return httpx.Response(200, json={"name": board_name, "content": ""})
+        return httpx.Response(200, json={"name": greenhouse_name, "content": ""})
 
     return httpx.Client(transport=httpx.MockTransport(handler))
 
@@ -27,13 +29,7 @@ def test_empty_board_is_flagged():
     assert verify_company(EBANX, fake_client(jobs=0)) == "empty"
 
 
-def test_board_of_another_name_is_flagged():
-    singlestore = Company(name="SingleStore", ats="greenhouse", token="singlestore-indeed")
+def test_working_board_shows_its_name():
+    status = verify_company(EBANX, fake_client(greenhouse_name="EBANX Ltd"))
 
-    status = verify_company(singlestore, fake_client(board_name="Indeed Partner Board"))
-
-    assert status.startswith("name mismatch")
-
-
-def test_matching_board_is_ok():
-    assert verify_company(EBANX, fake_client(board_name="EBANX Ltd")) == "ok"
+    assert status == "ok, board: 'EBANX Ltd'"

@@ -133,6 +133,13 @@ CREATE TABLE runs (
 
 En `companies.yaml` el grupo se llama `target_group`, igual que en la base (`group` es palabra reservada en SQL). `target_group` y `priority` pueden faltar.
 
+### 5.2.1 Fuentes y empresas (diseño para V2)
+Hoy `Company` mezcla dos cosas: quién contrata (`name`, `target_group`, `priority`) y de dónde se lee (`ats`, `token`). Funciona porque cada empresa tiene su propio tablero, pero una bolsa de trabajo (job board) trae muchas empresas en una llamada. En V2, con el primer job board:
+- `config/companies.yaml` pasa a `config/sources.yaml`, organizado por fuente.
+- Cada entrada es una unión discriminada de pydantic por `type`: `ats` (exige `company` y `token`; `source` es greenhouse, lever, workday…) o `job_board` (sin token de empresa; `source` es getonboard, remotive…; parámetros como `query`). El tipo decide qué campos son obligatorios, así que no se puede guardar una combinación inconsistente.
+- La tabla `companies` queda solo como “quién contrata” y se llena desde la configuración y desde los datos. `jobs.source` sigue diciendo de qué fuente vino cada vacante.
+- Hace falta deduplicar la misma vacante entre fuentes: `UNIQUE(source, source_job_id)` solo evita duplicados dentro de una fuente.
+
 ### 5.3 Dónde vive la base
 La base es un archivo SQLite. GitHub Actions usa una máquina temporal que se borra al terminar, así que el archivo se guarda fuera:
 - **MVP:** en un repo privado solo para datos. Cada corrida descarga el `.db`, lo actualiza y lo sube. Actions accede con una deploy key limitada a ese repo, guardada como secret.

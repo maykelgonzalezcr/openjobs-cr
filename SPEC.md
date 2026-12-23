@@ -5,9 +5,11 @@ Versión 0.2 · 2026-12-20 · Autor: Maykel González
 ## 1. Propósito
 Las vacantes tech de Costa Rica están repartidas entre LinkedIn, portales locales y cientos de sitios de carreras. OpenJobs CR junta cada mañana las vacantes de una lista de empresas que publican por APIs públicas de reclutamiento, las guarda en SQL sin duplicar, genera un reporte con lo nuevo y lo cerrado, y publica una página web simple con las vacantes abiertas. En V2 se agrega lo que mejor encaja con mi perfil.
 
+**Es un índice, no un ATS.** OpenJobs CR muestra datos mínimos de cada vacante y enlaza a la publicación original, donde siempre ocurre la postulación. No aloja vacantes ni recibe postulaciones.
+
 - **Usuario principal:** yo, como herramienta diaria de búsqueda de empleo.
 - **Usuario futuro:** la comunidad tech de Costa Rica (página simple en el MVP, dashboard completo en V3).
-- **Fuera de alcance:** scraping de HTML, LinkedIn, portales de empleo, sitios propios sin API.
+- **Fuera de alcance:** LinkedIn, recibir postulaciones y republicar descripciones. El MVP usa solo APIs públicas; desde V2 se puede leer HTML con las condiciones de la sección 7.
 
 ## 2. Preguntas que debe responder
 Mercado:
@@ -35,7 +37,7 @@ Antes de empezar, la corrida diaria descarga el `.db` más reciente (ver 5.3). `
 Al final:
 
 7. **Report:** genera `reports/{fecha}.md` con las vacantes nuevas, las cerradas, el conteo de ubicaciones ambiguas y las empresas con error. El top por encaje llega en V2.
-8. **Export:** genera el JSON público que lee la página web.
+8. **Export:** genera el JSON público que lee la página web. Por vacante incluye solo título, empresa, ubicación, `location_match`, fecha y `url` de la publicación original; nunca `description_text`. Desde V2 puede incluir las habilidades detectadas.
 9. **Guardar:** la corrida diaria sube el `.db` actualizado (ver 5.3) y publica la página.
 
 Si una empresa falla, se registra el error y el pipeline sigue con la siguiente. Una sola empresa nunca tumba la corrida.
@@ -55,7 +57,7 @@ La lista inicial de empresas está en `config/companies.yaml`.
 
 ### 4.1 Cobertura y límites
 - **Descubrimiento:** ninguna API lista todas las empresas de un ATS; cada token hay que encontrarlo. En el MVP se buscan a mano (búsquedas `site:job-boards.greenhouse.io "Costa Rica"` y equivalentes, CINDEJobs, bolsa de empleo de CPIC) y se confirman en la página oficial de empleos de cada empresa.
-- **Sesgo de cobertura:** el proyecto cubre bien startups y empresas tech medianas. Muchas corporaciones grandes en Costa Rica usan Workday, SuccessFactors, Taleo o iCIMS, que no tienen una API pública documentada para listar vacantes; quedan fuera por la regla de solo APIs públicas.
+- **Sesgo de cobertura:** el proyecto cubre bien startups y empresas tech medianas. Muchas corporaciones grandes en Costa Rica usan Workday, SuccessFactors, Taleo o iCIMS, que no tienen una API pública documentada para listar vacantes; quedan fuera del MVP y solo podrían entrar desde V2 como fuente HTML que cumpla la sección 7.
 - **Modalidad:** varios ATS no indican si la vacante es remota; en esos casos `remote_type` queda en `unknown`.
 
 ## 5. Modelo de datos
@@ -156,7 +158,8 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - **Horas:** todo se guarda en UTC; el reporte muestra hora de Costa Rica.
 
 ## 7. Uso responsable
-- Solo endpoints JSON públicos. Nada de scraping de HTML ni de LinkedIn.
+- **Primero, APIs públicas documentadas.** Leer HTML se permite solo si: (a) el `robots.txt` lo permite; (b) los términos de uso no lo prohíben; (c) no requiere login; (d) hay pausas y un User-Agent identificable; (e) solo se guardan datos de la vacante, nunca datos personales; (f) la web enlaza a la publicación original. LinkedIn queda excluido. Cada fuente HTML nueva se revisa y aprueba por separado, y no entra antes de V2.
+- **La descripción no se republica.** `description_text` se guarda solo en la base privada para análisis (habilidades en V2). La web muestra datos mínimos y el enlace a la fuente.
 - Una corrida al día, con pausa entre empresas y un User-Agent identificable. Cada empresa recibe una consulta, salvo que su API pagine o exija pedir el detalle por vacante; en ese caso también hay pausa entre llamadas.
 - El repo público no contiene datos personales ni la base `.db`.
 
@@ -185,7 +188,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - [ ] Correrlo dos veces el mismo día no duplica vacantes.
 - [ ] Los conteos por empresa concilian, o el error queda en `runs`.
 - [ ] Cada conector tiene tests con fixture real y pasan en CI.
-- [ ] La página web muestra las vacantes abiertas de la última corrida, sin datos personales.
+- [ ] La página web muestra las vacantes abiertas de la última corrida, sin datos personales ni descripciones, y cada una enlaza a su publicación original.
 - [ ] Una persona que no soy yo lo puede correr siguiendo el README.
 - [ ] Puedo explicar cada archivo sin ayuda.
 

@@ -9,7 +9,7 @@ import pytest
 
 from openjobs_cr.db import init_db
 from openjobs_cr.models import Company
-from openjobs_cr.run import make_client, run_company
+from openjobs_cr.run import load_companies, make_client, run_all, run_company
 
 FIXTURE = Path(__file__).parent / "fixtures" / "greenhouse_ebanx.json"
 EBANX = Company(name="EBANX", ats="greenhouse", token="ebanx")
@@ -54,3 +54,67 @@ def test_run_company_keeps_raw_json(conn, raw, tmp_path):
 def test_client_identifies_itself():
     with make_client() as client:
         assert client.headers["User-Agent"].startswith("openjobs-cr/")
+
+
+@pytest.fixture
+def waits(monkeypatch) -> list[float]:
+    """Replace time.sleep so tests do not wait; return the waits it was asked for."""
+    recorded: list[float] = []
+    monkeypatch.setattr("time.sleep", recorded.append)
+    return recorded
+
+
+def client_by_token(raw: dict, requests: list[httpx.Request]) -> httpx.Client:
+    """A client that answers 404 for the board "broken" and the EBANX response otherwise."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if "/broken/" in request.url.path:
+            return httpx.Response(404)
+        return httpx.Response(200, json=raw)
+
+    return httpx.Client(transport=httpx.MockTransport(handler))
+
+
+def test_load_companies_reads_yaml(tmp_path):
+    config = tmp_path / "companies.yaml"
+    config.write_text(
+        "companies:\n"
+        "  - {name: EBANX, ats: greenhouse, token: ebanx}\n"
+        "  - {name: Bluelight, ats: lever, token: bluelight, target_group: D}\n",
+        encoding="utf-8",
+    )
+
+    companies = load_companies(config)
+
+    assert companies == [
+        Company(name="EBANX", ats="greenhouse", token="ebanx"),
+        Company(name="Bluelight", ats="lever", token="bluelight", target_group="D"),
+    ]
+
+
+def test_run_all_pauses_between_companies(conn, raw, tmp_path, waits):
+    companies = [EBANX, Company(name="Other", ats="greenhouse", token="other")]
+
+    run_all(companies, client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    assert waits == [1]
+
+
+def test_one_failing_company_does_not_stop_the_rest(conn, raw, tmp_path, waits):
+    broken = Company(name="Broken", ats="greenhouse", token="broken")
+
+    summary = run_all([broken, EBANX], client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    assert summary["Broken"].startswith("error")
+    assert summary["EBANX"] == 1
+
+
+def test_companies_without_connector_are_skipped(conn, raw, tmp_path, waits):
+    requests: list[httpx.Request] = []
+    lever = Company(name="Bluelight", ats="lever", token="bluelight")
+
+    summary = run_all([lever], client_by_token(raw, requests), conn, tmp_path, TODAY)
+
+    assert summary == {"Bluelight": "skipped"}
+    assert requests == []

@@ -2,25 +2,38 @@
 
 import json
 import sqlite3
+import time
 from collections.abc import Callable
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
+import yaml
 
 from openjobs_cr import __version__
 from openjobs_cr.connectors.greenhouse import fetch_greenhouse, normalize_greenhouse
-from openjobs_cr.db import save_jobs, upsert_company
+from openjobs_cr.db import init_db, save_jobs, upsert_company
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, Job
 
 Fetch = Callable[[str, httpx.Client], dict]
 Normalize = Callable[[dict, Company], list[Job]]
 
+CONFIG_PATH = Path("config/companies.yaml")
+DB_PATH = Path("data/openjobs.db")
+RAW_DIR = Path("data/raw")
+PAUSE_SECONDS = 1  # between companies, to be polite with the APIs
+
 # Which functions handle each recruiting system. Add a line per new connector.
 CONNECTORS: dict[str, tuple[Fetch, Normalize]] = {
     "greenhouse": (fetch_greenhouse, normalize_greenhouse),
 }
+
+
+def load_companies(path: Path) -> list[Company]:
+    """Read the companies to follow from the YAML config."""
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return [Company(**entry) for entry in data["companies"]]
 
 
 def make_client() -> httpx.Client:
@@ -44,3 +57,43 @@ def _save_raw(raw: dict, path: Path) -> None:
     """Write the API answer as it came, so it can be processed again later."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+
+
+def run_all(
+    companies: list[Company],
+    client: httpx.Client,
+    conn: sqlite3.Connection,
+    raw_dir: Path,
+    now: datetime,
+) -> dict[str, int | str]:
+    """Process every company; one failure does not stop the rest."""
+    summary: dict[str, int | str] = {}
+    fetched_before = False
+    for company in companies:
+        if company.ats not in CONNECTORS:
+            summary[company.name] = "skipped"  # connector not built yet
+            continue
+        if fetched_before:
+            time.sleep(PAUSE_SECONDS)
+        fetched_before = True
+        try:
+            summary[company.name] = run_company(company, client, conn, raw_dir, now)
+        except httpx.HTTPError as error:
+            summary[company.name] = f"error: {error}"
+    return summary
+
+
+def main() -> None:
+    """Run the whole pipeline once and print what happened with each company."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    init_db(conn)
+    with make_client() as client:
+        summary = run_all(load_companies(CONFIG_PATH), client, conn, RAW_DIR, datetime.now(UTC))
+    conn.close()
+    for name, result in summary.items():
+        print(f"{name}: {result}")
+
+
+if __name__ == "__main__":
+    main()

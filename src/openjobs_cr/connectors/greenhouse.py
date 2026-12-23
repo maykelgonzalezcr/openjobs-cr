@@ -1,14 +1,23 @@
-"""Greenhouse Job Board API: turn its responses into Job objects."""
+"""Greenhouse Job Board API: download jobs and turn them into Job objects."""
 
 import html
 from html.parser import HTMLParser
 
+import httpx
 from pydantic import ValidationError
 
+from openjobs_cr.http import get_json
 from openjobs_cr.models import Company, Job
+
+BASE_URL = "https://boards-api.greenhouse.io/v1/boards"
 
 # Tags that start a new block of text, so their words must not stick together.
 BLOCK_TAGS = {"p", "br", "div", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6", "tr"}
+
+
+def fetch_greenhouse(token: str, client: httpx.Client) -> dict:
+    """Download every open job of a Greenhouse board, descriptions included."""
+    return get_json(client, f"{BASE_URL}/{token}/jobs", params={"content": "true"})
 
 
 def normalize_greenhouse(raw: dict, company: Company) -> list[Job]:

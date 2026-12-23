@@ -41,6 +41,11 @@ def test_company_rejects_unknown_ats():
         Company(name="EBANX", ats="linkedin", token="ebanx")
 
 
+def test_company_rejects_misspelled_field():
+    with pytest.raises(ValidationError):
+        Company(name="EBANX", ats="greenhouse", token="ebanx", target_gruop="A")
+
+
 def test_job_optional_fields_default_to_none():
     job = Job(**MINIMAL_JOB)
 

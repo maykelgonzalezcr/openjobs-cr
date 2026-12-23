@@ -3,7 +3,7 @@
 from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, HttpUrl, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, HttpUrl, StringConstraints, field_validator
 
 # Supported recruiting systems. Add a name here when its connector is built.
 Ats = Literal["greenhouse", "lever", "ashby", "smartrecruiters", "recruitee"]
@@ -17,6 +17,9 @@ NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_lengt
 
 class Company(BaseModel):
     """A company from config/companies.yaml and where to find its jobs."""
+
+    # A misspelled key in the YAML must fail loudly instead of being ignored.
+    model_config = ConfigDict(extra="forbid")
 
     name: str
     ats: Ats

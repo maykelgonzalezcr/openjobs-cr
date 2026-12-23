@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 from pydantic import ValidationError
@@ -21,6 +21,19 @@ def test_company_optional_fields_default_to_none():
     assert company.name == "EBANX"
     assert company.target_group is None
     assert company.priority is None
+
+
+def test_company_keeps_evidence():
+    company = Company(
+        name="EBANX",
+        ats="greenhouse",
+        token="ebanx",
+        careers_url="https://www.ebanx.com/en/careers/",
+        verified="2026-12-23",
+    )
+
+    assert str(company.careers_url) == "https://www.ebanx.com/en/careers/"
+    assert company.verified == date(2026, 12, 23)
 
 
 def test_company_rejects_unknown_ats():

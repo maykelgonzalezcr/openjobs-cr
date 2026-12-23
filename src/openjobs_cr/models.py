@@ -1,6 +1,6 @@
 """Data models shared by the whole pipeline."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, HttpUrl, StringConstraints, field_validator
@@ -23,6 +23,8 @@ class Company(BaseModel):
     token: str
     target_group: str | None = None
     priority: int | None = None
+    careers_url: HttpUrl | None = None  # official careers page: evidence for the token
+    verified: date | None = None  # when the token was last confirmed there
 
 
 class Job(BaseModel):

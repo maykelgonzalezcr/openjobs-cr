@@ -20,6 +20,11 @@ def fetch_greenhouse(token: str, client: httpx.Client) -> dict:
     return get_json(client, f"{BASE_URL}/{token}/jobs", params={"content": "true"})
 
 
+def fetch_greenhouse_board(token: str, client: httpx.Client) -> dict:
+    """Download the board itself: the name of the organization that owns it."""
+    return get_json(client, f"{BASE_URL}/{token}")
+
+
 def normalize_greenhouse(raw: dict, company: Company) -> list[Job]:
     """Convert a Greenhouse "list jobs" response into jobs, skipping invalid ones."""
     jobs = []

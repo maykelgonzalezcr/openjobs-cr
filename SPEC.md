@@ -53,6 +53,11 @@ Endpoints públicos sin autenticación. **Verifica cada uno en la documentación
 
 La lista inicial de empresas está en `config/companies.yaml`.
 
+### 4.1 Cobertura y límites
+- **Descubrimiento:** ninguna API lista todas las empresas de un ATS; cada token hay que encontrarlo. En el MVP se buscan a mano (búsquedas `site:job-boards.greenhouse.io "Costa Rica"` y equivalentes, CINDEJobs, bolsa de empleo de CPIC) y se confirman en la página oficial de empleos de cada empresa.
+- **Sesgo de cobertura:** el proyecto cubre bien startups y empresas tech medianas. Muchas corporaciones grandes en Costa Rica usan Workday, SuccessFactors, Taleo o iCIMS, que no tienen una API pública documentada para listar vacantes; quedan fuera por la regla de solo APIs públicas.
+- **Modalidad:** varios ATS no indican si la vacante es remota; en esos casos `remote_type` queda en `unknown`.
+
 ## 5. Modelo de datos
 
 ### 5.1 `Job` (pydantic): el contrato central
@@ -159,7 +164,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 | Versión | Incluye |
 | --- | --- |
 | **MVP** | Conectores de Greenhouse, Lever, SmartRecruiters y Recruitee (Ashby si se verifica un token), `Job`, SQLite, carga idempotente, filtro CR, tabla `runs`, reporte Markdown, tests con fixtures, CI y corrida diaria en GitHub Actions, base en un repo privado, página web simple en GitHub Pages |
-| **V2** | Habilidades por vacante, encaje con mi perfil, import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage |
+| **V2** | Habilidades por vacante, encaje con mi perfil, import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada |
 | **V3** | Dashboard público completo, tendencias mensuales, librería de conectores publicada en PyPI, cobertura contra el directorio de Zona Franca de PROCOMER |
 
 ## 9. Orden de construcción (MVP)

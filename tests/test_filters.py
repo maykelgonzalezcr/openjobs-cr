@@ -31,6 +31,9 @@ def make_job(location: str | None, remote_type: str = "unknown", country: str | 
         ("Heredia | On-site", "onsite", "cr"),
         # Remote for Latin America
         ("Remote - LATAM", "remote", "latam"),
+        ("Latin America", "unknown", "latam"),
+        ("Argentina; Chile; Latin America; Mexico", "unknown", "latam"),
+        ("Latin America", "hybrid", None),
         # Ambiguous
         ("San José", "unknown", "ambiguous"),
         ("Cartago", "unknown", "ambiguous"),

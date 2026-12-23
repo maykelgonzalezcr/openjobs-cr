@@ -140,7 +140,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - **Filtro Costa Rica:** compara palabras completas, sin distinguir tildes ni mayúsculas. Se aplica la primera regla que se cumpla:
   1. La API trae el país en un campo propio: se usa ese dato.
   2. El texto dice "Costa Rica" o "CR": entra, aunque liste otros lugares.
-  3. Es remota y menciona LATAM o Latin America: entra.
+  3. Menciona LATAM o Latin America y no dice presencial ni híbrida (`remote_type` es `remote` o `unknown`): entra. Los países que la acompañen no importan.
   4. Menciona otro país o estado ("San Jose, CA", "Cartago, Colombia"): se descarta.
   5. Solo dice Heredia, Alajuela o Escazú: entra.
   6. Está vacía, dice "Remote" sin país, o solo dice San José, Cartago o Belén: es ambigua.

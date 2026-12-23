@@ -26,9 +26,10 @@ def classify_location(job: Job) -> LocationMatch | None:
     # Rule 2: Costa Rica is named, even next to other places.
     if "cr" in words or "costa rica" in text:
         return "cr"
-    # Rule 3: remote and open to Latin America.
-    is_remote = job.remote_type == "remote" or "remote" in words
-    if is_remote and ("latam" in words or "latin america" in text):
+    # Rule 3: open to Latin America. Many boards never say "Remote",
+    # so only a job marked on-site or hybrid is left out.
+    not_in_office = job.remote_type in ("remote", "unknown")
+    if not_in_office and ("latam" in words or "latin america" in text):
         return "latam"
     # Rules 5 and 6: only Costa Rican place names (or a work mode, or nothing at all).
     if set(words) <= CR_ONLY_PLACES | AMBIGUOUS_PLACES | WORK_MODES:

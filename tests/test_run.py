@@ -112,9 +112,9 @@ def test_one_failing_company_does_not_stop_the_rest(conn, raw, tmp_path, waits):
 
 def test_companies_without_connector_are_skipped(conn, raw, tmp_path, waits):
     requests: list[httpx.Request] = []
-    lever = Company(name="Bluelight", ats="lever", token="bluelight")
+    recruitee = Company(name="First Factory", ats="recruitee", token="firstfactory")
 
-    summary = run_all([lever], client_by_token(raw, requests), conn, tmp_path, TODAY)
+    summary = run_all([recruitee], client_by_token(raw, requests), conn, tmp_path, TODAY)
 
-    assert summary == {"Bluelight": "skipped"}
+    assert summary == {"First Factory": "skipped"}
     assert requests == []

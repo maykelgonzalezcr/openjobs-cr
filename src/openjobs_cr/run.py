@@ -12,12 +12,13 @@ import yaml
 
 from openjobs_cr import __version__
 from openjobs_cr.connectors.greenhouse import fetch_greenhouse, normalize_greenhouse
+from openjobs_cr.connectors.lever import fetch_lever, normalize_lever
 from openjobs_cr.db import init_db, save_jobs, upsert_company
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, Job
 
-Fetch = Callable[[str, httpx.Client], dict]
-Normalize = Callable[[dict, Company], list[Job]]
+Fetch = Callable[[str, httpx.Client], dict | list]
+Normalize = Callable[[dict | list, Company], list[Job]]
 
 CONFIG_PATH = Path("config/companies.yaml")
 DB_PATH = Path("data/openjobs.db")
@@ -27,6 +28,7 @@ PAUSE_SECONDS = 1  # between companies, to be polite with the APIs
 # Which functions handle each recruiting system. Add a line per new connector.
 CONNECTORS: dict[str, tuple[Fetch, Normalize]] = {
     "greenhouse": (fetch_greenhouse, normalize_greenhouse),
+    "lever": (fetch_lever, normalize_lever),
 }
 
 
@@ -53,7 +55,7 @@ def run_company(
     return save_jobs(conn, jobs, company_id, now)
 
 
-def _save_raw(raw: dict, path: Path) -> None:
+def _save_raw(raw: dict | list, path: Path) -> None:
     """Write the API answer as it came, so it can be processed again later."""
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")

@@ -8,7 +8,7 @@ TIMEOUT_SECONDS = 20
 RETRY_WAITS = (1, 2, 4)  # seconds before each retry
 
 
-def get_json(client: httpx.Client, url: str, params: dict | None = None) -> dict:
+def get_json(client: httpx.Client, url: str, params: dict | None = None) -> dict | list:
     """GET a URL and return its JSON, retrying temporary failures."""
     for wait in RETRY_WAITS:
         try:
@@ -28,7 +28,7 @@ def _is_temporary(status: int) -> bool:
     return status == 429 or status >= 500
 
 
-def _json_or_raise(response: httpx.Response) -> dict:
+def _json_or_raise(response: httpx.Response) -> dict | list:
     """Return the JSON body, or raise if the status is an error."""
     response.raise_for_status()
     return response.json()

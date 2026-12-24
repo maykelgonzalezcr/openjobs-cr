@@ -11,9 +11,7 @@ CREATE TABLE IF NOT EXISTS companies (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL UNIQUE,
   ats TEXT NOT NULL,
-  ats_token TEXT NOT NULL,
-  target_group TEXT,
-  priority INTEGER
+  ats_token TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS jobs (
@@ -51,13 +49,11 @@ CREATE TABLE IF NOT EXISTS runs (
 """
 
 UPSERT_COMPANY = """
-INSERT INTO companies (name, ats, ats_token, target_group, priority)
-VALUES (:name, :ats, :token, :target_group, :priority)
+INSERT INTO companies (name, ats, ats_token)
+VALUES (:name, :ats, :token)
 ON CONFLICT (name) DO UPDATE SET
   ats = excluded.ats,
-  ats_token = excluded.ats_token,
-  target_group = excluded.target_group,
-  priority = excluded.priority
+  ats_token = excluded.ats_token
 RETURNING id
 """
 

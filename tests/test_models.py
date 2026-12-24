@@ -19,8 +19,8 @@ def test_company_optional_fields_default_to_none():
     company = Company(name="EBANX", ats="greenhouse", token="ebanx")
 
     assert company.name == "EBANX"
-    assert company.target_group is None
-    assert company.priority is None
+    assert company.careers_url is None
+    assert company.verified is None
 
 
 def test_company_keeps_evidence():

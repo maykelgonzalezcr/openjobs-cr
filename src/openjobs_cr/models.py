@@ -24,8 +24,6 @@ class Company(BaseModel):
     name: str
     ats: Ats
     token: str
-    target_group: str | None = None
-    priority: int | None = None
     careers_url: HttpUrl | None = None  # official careers page: evidence for the token
     verified: date | None = None  # when the token was last confirmed there
 

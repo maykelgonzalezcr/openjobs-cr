@@ -81,7 +81,7 @@ def test_load_companies_reads_yaml(tmp_path):
     config.write_text(
         "companies:\n"
         "  - {name: EBANX, ats: greenhouse, token: ebanx}\n"
-        "  - {name: Bluelight, ats: lever, token: bluelight, target_group: D}\n",
+        "  - {name: Bluelight, ats: lever, token: bluelight}\n",
         encoding="utf-8",
     )
 
@@ -89,7 +89,7 @@ def test_load_companies_reads_yaml(tmp_path):
 
     assert companies == [
         Company(name="EBANX", ats="greenhouse", token="ebanx"),
-        Company(name="Bluelight", ats="lever", token="bluelight", target_group="D"),
+        Company(name="Bluelight", ats="lever", token="bluelight"),
     ]
 
 

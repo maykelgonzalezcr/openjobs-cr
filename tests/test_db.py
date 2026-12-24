@@ -7,7 +7,7 @@ import pytest
 from openjobs_cr.db import init_db, save_jobs, upsert_company
 from openjobs_cr.models import Company, Job
 
-EBANX = Company(name="EBANX", ats="greenhouse", token="ebanx", target_group="A")
+EBANX = Company(name="EBANX", ats="greenhouse", token="ebanx")
 TODAY = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
 TOMORROW = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
 

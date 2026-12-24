@@ -7,6 +7,8 @@ Las vacantes tech de Costa Rica están repartidas entre LinkedIn, portales local
 
 **Es un índice, no un ATS.** OpenJobs CR muestra datos mínimos de cada vacante y enlaza a la publicación original, donde siempre ocurre la postulación. No aloja vacantes ni recibe postulaciones.
 
+**De uso general.** El repo no contiene preferencias personales. Cada usuario lo personaliza con su propia configuración (qué empresas seguir y, desde V2, su perfil y prioridades); lo personal vive en archivos locales fuera de git.
+
 - **Usuario principal:** yo, como herramienta diaria de búsqueda de empleo.
 - **Usuario futuro:** la comunidad tech de Costa Rica (página simple en el MVP, dashboard completo en V3).
 - **Fuera de alcance:** LinkedIn, recibir postulaciones y republicar descripciones. El MVP usa solo APIs públicas; desde V2 se puede leer HTML con las condiciones de la sección 7.
@@ -84,9 +86,7 @@ CREATE TABLE companies (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL UNIQUE,
   ats TEXT NOT NULL,
-  ats_token TEXT NOT NULL,
-  target_group TEXT,            -- opcional
-  priority INTEGER              -- opcional
+  ats_token TEXT NOT NULL
 );
 
 CREATE TABLE jobs (
@@ -131,10 +131,10 @@ CREATE TABLE runs (
 
 **Conciliación:** para cada empresa con `status = ok`, `jobs_kept` debe ser igual a `jobs_saved`. Si no, la corrida queda marcada como inconsistente en el reporte.
 
-En `companies.yaml` el grupo se llama `target_group`, igual que en la base (`group` es palabra reservada en SQL). `target_group` y `priority` pueden faltar.
+`config/companies.yaml` solo describe dónde leer las vacantes de cada empresa (`name`, `ats`, `token` y, como evidencia, `careers_url` y `verified`); no lleva preferencias personales. Un campo desconocido en el YAML es un error.
 
 ### 5.2.1 Fuentes y empresas (diseño para V2)
-Hoy `Company` mezcla dos cosas: quién contrata (`name`, `target_group`, `priority`) y de dónde se lee (`ats`, `token`). Funciona porque cada empresa tiene su propio tablero, pero una bolsa de trabajo (job board) trae muchas empresas en una llamada. En V2, con el primer job board:
+Hoy `Company` mezcla dos cosas: quién contrata (`name`) y de dónde se lee (`ats`, `token`). Funciona porque cada empresa tiene su propio tablero, pero una bolsa de trabajo (job board) trae muchas empresas en una llamada. En V2, con el primer job board:
 - `config/companies.yaml` pasa a `config/sources.yaml`, organizado por fuente.
 - Cada entrada es una unión discriminada de pydantic por `type`: `ats` (exige `company` y `token`; `source` es greenhouse, lever, workday…) o `job_board` (sin token de empresa; `source` es getonboard, remotive…; parámetros como `query`). El tipo decide qué campos son obligatorios, así que no se puede guardar una combinación inconsistente.
 - La tabla `companies` queda solo como “quién contrata” y se llena desde la configuración y desde los datos. `jobs.source` sigue diciendo de qué fuente vino cada vacante.
@@ -174,7 +174,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 | Versión | Incluye |
 | --- | --- |
 | **MVP** | Conectores de Greenhouse, Lever, SmartRecruiters y Recruitee (Ashby si se verifica un token), `Job`, SQLite, carga idempotente, filtro CR, tabla `runs`, reporte Markdown, tests con fixtures, CI y corrida diaria en GitHub Actions, base en un repo privado, página web simple en GitHub Pages |
-| **V2** | Habilidades por vacante, encaje con mi perfil, import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada, conector de Workday (primero el sitemap que cada empresa publica para robots; si no alcanza, el endpoint JSON interno), revisando `robots.txt` y términos de cada empresa |
+| **V2** | Habilidades por vacante, encaje con el perfil de cada usuario (definido en un archivo local fuera de git), import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada, conector de Workday (primero el sitemap que cada empresa publica para robots; si no alcanza, el endpoint JSON interno), revisando `robots.txt` y términos de cada empresa |
 | **V3** | Dashboard público completo, tendencias mensuales, librería de conectores publicada en PyPI, cobertura contra el directorio de Zona Franca de PROCOMER |
 
 ## 9. Orden de construcción (MVP)

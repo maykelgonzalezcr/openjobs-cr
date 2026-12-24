@@ -32,7 +32,7 @@ Antes de empezar, la corrida diaria descarga el `.db` más reciente (ver 5.3). `
 1. **Fetch:** llama a la API del sistema de la empresa con `httpx` (timeout de 20 s, 3 reintentos con espera exponencial, User-Agent `openjobs-cr/0.x (+URL del repo)`, pausa de 1 s entre empresas).
 2. **Guardar crudo:** escribe el JSON recibido en `data/raw/{fecha}/{ats}/{empresa}.json`.
 3. **Normalize:** convierte la respuesta a `list[Job]`.
-4. **Filter:** aplica el filtro Costa Rica de la sección 6. En SmartRecruiters, el detalle (descripción) se pide después de este paso y solo para las vacantes que quedan.
+4. **Filter:** aplica el filtro Costa Rica de la sección 6. (V2: en SmartRecruiters, el detalle con la descripción se pedirá después de este paso y solo para las vacantes que quedan.)
 5. **Load:** upsert en `jobs` con clave `(source, source_job_id)`. Actualiza `last_seen`. Si la empresa respondió bien, sus vacantes que no aparecieron en esta corrida reciben `closed_at` (ver reglas de cierre en la sección 6).
 6. **Registrar la corrida:** una fila en `runs` por empresa, con conteos y error.
 
@@ -52,8 +52,8 @@ Endpoints públicos sin autenticación. **Verifica cada uno en la documentación
 | Greenhouse | `GET https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true` | `content=true` trae la descripción |
 | Lever | `GET https://api.lever.co/v0/postings/{company}?mode=json` | |
 | Ashby | `GET https://api.ashbyhq.com/posting-api/job-board/{board}` | Sin token confirmado: entra al MVP solo si se verifica uno |
-| SmartRecruiters | `GET https://api.smartrecruiters.com/v1/companies/{company}/postings` | Paginado (`limit`, `offset`); la descripción va en el detalle de cada posting, una llamada por vacante |
-| Recruitee | `GET https://{company}.recruitee.com/api/offers/` | |
+| SmartRecruiters | `GET https://api.smartrecruiters.com/v1/companies/{company}/postings` | Paginado (`limit` máx. 100, `offset`). La lista no trae descripción ni enlace público: el enlace se arma como `https://jobs.smartrecruiters.com/{company}/{id}` (formato que la API devuelve en `postingUrl`, no documentado); la descripción solo está en el detalle, una llamada por vacante (V2) |
+| Recruitee | `GET https://{company}.recruitee.com/api/offers/` | Pendiente: se implementa cuando haya una empresa real con vacantes para el fixture |
 
 La lista inicial de empresas está en `config/companies.yaml`.
 
@@ -173,8 +173,8 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 ## 8. Alcance por versión
 | Versión | Incluye |
 | --- | --- |
-| **MVP** | Conectores de Greenhouse, Lever, SmartRecruiters y Recruitee (Ashby si se verifica un token), `Job`, SQLite, carga idempotente, filtro CR, tabla `runs`, reporte Markdown, tests con fixtures, CI y corrida diaria en GitHub Actions, base en un repo privado, página web simple en GitHub Pages |
-| **V2** | Habilidades por vacante, encaje con el perfil de cada usuario (definido en un archivo local fuera de git), import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada, conector de Workday (primero el sitemap que cada empresa publica para robots; si no alcanza, el endpoint JSON interno), revisando `robots.txt` y términos de cada empresa |
+| **MVP** | Conectores de Greenhouse, Lever y SmartRecruiters (Recruitee y Ashby cuando se verifique una empresa real), `Job`, SQLite, carga idempotente, filtro CR, tabla `runs`, reporte Markdown, tests con fixtures, CI y corrida diaria en GitHub Actions, base en un repo privado, página web simple en GitHub Pages |
+| **V2** | Habilidades por vacante (en SmartRecruiters, pidiendo el detalle solo de las vacantes que pasan el filtro), encaje con el perfil de cada usuario (definido en un archivo local fuera de git), import del CSV de mi export de LinkedIn (local, fuera del repo), embudo de postulaciones, base y datos crudos en Azure Blob Storage, descubrimiento de tokens con el índice público de Common Crawl (solo URLs, sin leer páginas), fuente Get on Board (bolsa tech LATAM con API pública), conectores de Workable y Breezy HR si su API pública está documentada, conector de Workday (primero el sitemap que cada empresa publica para robots; si no alcanza, el endpoint JSON interno), revisando `robots.txt` y términos de cada empresa |
 | **V3** | Dashboard público completo, tendencias mensuales, librería de conectores publicada en PyPI, cobertura contra el directorio de Zona Franca de PROCOMER |
 
 ## 9. Orden de construcción (MVP)
@@ -185,7 +185,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 5. `filters.py` con TDD (casos: "San José, Costa Rica", "San Jose, CA", "San José", "Remote - LATAM", "Remote", "Bogotá", "CRM", vacío).
 6. `fetch_greenhouse` (capa delgada de red) y `run.py` para una empresa.
 7. CI en GitHub Actions.
-8. Conectores de Lever, Recruitee y SmartRecruiters, cada uno con su fixture y TDD. Ashby, si se verifica un token.
+8. Conectores de Lever y SmartRecruiters, cada uno con su fixture y TDD. Recruitee y Ashby, cuando se verifique una empresa real que los use.
 9. Cierre de vacantes, reapertura y tabla `runs`.
 10. `report.py`, el repo privado de datos y el workflow diario (12:17 UTC; a la hora en punto hay más retrasos).
 11. Export a JSON y página web simple.

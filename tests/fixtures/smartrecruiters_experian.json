@@ -1,0 +1,322 @@
+{
+ "offset": 0,
+ "limit": 100,
+ "totalFound": 3,
+ "content": [
+  {
+   "id": "744000168812241",
+   "name": "Gen AI Software Engineer Senior",
+   "uuid": "b0633064-222f-4ebb-8861-1c28f5c8c722",
+   "jobAdId": "665bbf35-bfc4-4ccd-8425-3f0a3eecbc1b",
+   "defaultJobAd": true,
+   "refNumber": "REF32365I",
+   "company": {
+    "identifier": "Experian",
+    "name": "Experian"
+   },
+   "releasedDate": "2026-12-23T21:12:16.718Z",
+   "location": {
+    "city": "Heredia",
+    "region": "Heredia",
+    "country": "cr",
+    "address": "Centro Corporativo el Cafetal",
+    "remote": false,
+    "hybrid": true,
+    "fullLocation": "Heredia, Heredia, Costa Rica"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {
+    "id": "13221468",
+    "label": "Technology"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "not_applicable",
+    "label": "Not Applicable"
+   },
+   "customField": [
+    {
+     "fieldId": "60e69c4340634a60d33cee4a",
+     "fieldLabel": "Cost Centre",
+     "valueId": "1600.CR.140.901021",
+     "valueLabel": "1600.CR.140.901021"
+    },
+    {
+     "fieldId": "60e69e937e79e3168b3b0cff",
+     "fieldLabel": "Employee Status",
+     "valueId": "2316a0dc-542b-4be2-a231-d586b8528aab",
+     "valueLabel": "Regular"
+    },
+    {
+     "fieldId": "60e69eb6b672f26743759012",
+     "fieldLabel": "Schedule",
+     "valueId": "2b5b66bb-53a3-42b0-a68b-88bd1810c947",
+     "valueLabel": "Full Time"
+    },
+    {
+     "fieldId": "6156f582e72a6b6d239c984f",
+     "fieldLabel": "Work Location",
+     "valueId": "10865265",
+     "valueLabel": "CR Heredia (El Cafetal 2)"
+    },
+    {
+     "fieldId": "60e6a34d7e79e3168b3b0d01",
+     "fieldLabel": "Grade",
+     "valueId": "2093",
+     "valueLabel": "CR11.100 | EB9"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "cr",
+     "valueLabel": "Costa Rica"
+    },
+    {
+     "fieldId": "60e69e78b91f374974b7ff3d",
+     "fieldLabel": "Role Type",
+     "valueId": "bf21b4b0-99e7-4670-a4f0-222ad3790c9b",
+     "valueLabel": "Hybrid"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd1",
+     "fieldLabel": "Department",
+     "valueId": "13221468",
+     "valueLabel": "Technology"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd0",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Experian"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Experian/postings/744000168812241",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000167949099",
+   "name": "Especialista de Dados I - Produtividade & IA",
+   "uuid": "7c0bcd93-6cf4-4f44-9dd1-1759bef94b4f",
+   "jobAdId": "19a8eb55-6a5e-4448-a507-26e297d90bfe",
+   "defaultJobAd": true,
+   "refNumber": "REF34060O",
+   "company": {
+    "identifier": "Experian",
+    "name": "Experian"
+   },
+   "releasedDate": "2026-12-18T18:44:34.861Z",
+   "location": {
+    "city": "São Carlos",
+    "country": "br",
+    "address": "Av. Pres. Juscelino Kubitscheck, 100",
+    "remote": true,
+    "hybrid": false,
+    "fullLocation": "São Carlos, , Brazil"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {
+    "id": "13221468",
+    "label": "Technology"
+   },
+   "function": {
+    "id": "information_technology",
+    "label": "Information Technology"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "not_applicable",
+    "label": "Not Applicable"
+   },
+   "customField": [
+    {
+     "fieldId": "60e69c4340634a60d33cee4a",
+     "fieldLabel": "Cost Centre",
+     "valueId": "1800.BR.134.607006",
+     "valueLabel": "1800.BR.134.607006"
+    },
+    {
+     "fieldId": "60e69e937e79e3168b3b0cff",
+     "fieldLabel": "Employee Status",
+     "valueId": "2316a0dc-542b-4be2-a231-d586b8528aab",
+     "valueLabel": "Regular"
+    },
+    {
+     "fieldId": "60e69eb6b672f26743759012",
+     "fieldLabel": "Schedule",
+     "valueId": "2b5b66bb-53a3-42b0-a68b-88bd1810c947",
+     "valueLabel": "Full Time"
+    },
+    {
+     "fieldId": "6156f582e72a6b6d239c984f",
+     "fieldLabel": "Work Location",
+     "valueId": "6952438",
+     "valueLabel": "BR SP SAO CARLOS (0093-06)"
+    },
+    {
+     "fieldId": "60e6a34d7e79e3168b3b0d01",
+     "fieldLabel": "Grade",
+     "valueId": "63188",
+     "valueLabel": "EB8.Tech | EB8"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "br",
+     "valueLabel": "Brazil"
+    },
+    {
+     "fieldId": "60e69e78b91f374974b7ff3d",
+     "fieldLabel": "Role Type",
+     "valueId": "98965939-c245-4064-a6cb-4d88862c88be",
+     "valueLabel": "Home"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd1",
+     "fieldLabel": "Department",
+     "valueId": "13221468",
+     "valueLabel": "Technology"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd0",
+     "fieldLabel": "Brands",
+     "valueId": "bc8773eb-6c9f-4abb-8067-798e9b50dfb5",
+     "valueLabel": "Serasa Experian"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Experian/postings/744000167949099",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000168758531",
+   "name": "[Expression of Interest -Collections Officer]",
+   "uuid": "9b3c9089-e2fa-4fbc-b9a9-3471b7682523",
+   "jobAdId": "18b5ba3e-99c7-4bef-b7ce-104a6796007f",
+   "defaultJobAd": true,
+   "refNumber": "REF34137I",
+   "company": {
+    "identifier": "Experian",
+    "name": "Experian"
+   },
+   "releasedDate": "2026-12-23T14:37:35.981Z",
+   "location": {
+    "city": "Singapore",
+    "country": "sg",
+    "address": "Kallang Avenue",
+    "remote": false,
+    "hybrid": false,
+    "latitude": "1.3112909",
+    "longitude": "103.8645462",
+    "fullLocation": "Singapore, , Singapore"
+   },
+   "industry": {
+    "id": "financial_services",
+    "label": "Financial Services"
+   },
+   "department": {
+    "id": "2618721",
+    "label": "Customer Service"
+   },
+   "function": {
+    "id": "finance",
+    "label": "Finance"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "associate",
+    "label": "Associate"
+   },
+   "customField": [
+    {
+     "fieldId": "60e69c4340634a60d33cee4a",
+     "fieldLabel": "Cost Centre",
+     "valueId": "4104.SG.640.301000",
+     "valueLabel": "4104.SG.640.301000"
+    },
+    {
+     "fieldId": "60e69e937e79e3168b3b0cff",
+     "fieldLabel": "Employee Status",
+     "valueId": "2316a0dc-542b-4be2-a231-d586b8528aab",
+     "valueLabel": "Regular"
+    },
+    {
+     "fieldId": "60e69eb6b672f26743759012",
+     "fieldLabel": "Schedule",
+     "valueId": "2b5b66bb-53a3-42b0-a68b-88bd1810c947",
+     "valueLabel": "Full Time"
+    },
+    {
+     "fieldId": "6156f582e72a6b6d239c984f",
+     "fieldLabel": "Work Location",
+     "valueId": "13831796",
+     "valueLabel": "SG Singapore (Aperia 5 floor)"
+    },
+    {
+     "fieldId": "60e6a34d7e79e3168b3b0d01",
+     "fieldLabel": "Grade",
+     "valueId": "31219",
+     "valueLabel": "EB11.Singapore | EB11"
+    },
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "sg",
+     "valueLabel": "Singapore"
+    },
+    {
+     "fieldId": "60e69e78b91f374974b7ff3d",
+     "fieldLabel": "Role Type",
+     "valueId": "c756d127-df74-46a9-b04a-438e78272422",
+     "valueLabel": "Hub"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd1",
+     "fieldLabel": "Department",
+     "valueId": "2618721",
+     "valueLabel": "Customer Service"
+    },
+    {
+     "fieldId": "60bf852122069d3816fd7cd0",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "Experian"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/Experian/postings/744000168758531",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

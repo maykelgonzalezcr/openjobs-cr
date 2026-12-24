@@ -13,6 +13,10 @@ import yaml
 from openjobs_cr import __version__
 from openjobs_cr.connectors.greenhouse import fetch_greenhouse, normalize_greenhouse
 from openjobs_cr.connectors.lever import fetch_lever, normalize_lever
+from openjobs_cr.connectors.smartrecruiters import (
+    fetch_smartrecruiters,
+    normalize_smartrecruiters,
+)
 from openjobs_cr.db import init_db, save_jobs, upsert_company
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, Job
@@ -29,6 +33,7 @@ PAUSE_SECONDS = 1  # between companies, to be polite with the APIs
 CONNECTORS: dict[str, tuple[Fetch, Normalize]] = {
     "greenhouse": (fetch_greenhouse, normalize_greenhouse),
     "lever": (fetch_lever, normalize_lever),
+    "smartrecruiters": (fetch_smartrecruiters, normalize_smartrecruiters),
 }
 
 

@@ -16,20 +16,21 @@ WORK_MODES = {"remote", "hybrid", "onsite", "on", "site"}
 
 def classify_location(job: Job) -> LocationMatch | None:
     """Apply the rules of SPEC section 6 in order; None means discard."""
-    # Rule 1: the API told us the country.
-    if job.country:
-        return "cr" if job.country.upper() == "CR" else None
-
     words = _words(job.location_raw)
     text = " ".join(words)
+
+    # Rule 1: the API told us the country. Another country can still be
+    # open to the whole region ("Any Location, Latin America" with country US).
+    if job.country:
+        if job.country.upper() == "CR":
+            return "cr"
+        return "latam" if _open_to_latam(job, words, text) else None
 
     # Rule 2: Costa Rica is named, even next to other places.
     if "cr" in words or "costa rica" in text:
         return "cr"
-    # Rule 3: open to Latin America. Many boards never say "Remote",
-    # so only a job marked on-site or hybrid is left out.
-    not_in_office = job.remote_type in ("remote", "unknown")
-    if not_in_office and ("latam" in words or "latin america" in text):
+    # Rule 3: open to Latin America.
+    if _open_to_latam(job, words, text):
         return "latam"
     # Rules 5 and 6: only Costa Rican place names (or a work mode, or nothing at all).
     if set(words) <= CR_ONLY_PLACES | AMBIGUOUS_PLACES | WORK_MODES:
@@ -48,6 +49,13 @@ def apply_filter(jobs: Iterable[Job]) -> list[Job]:
         country = "CR" if match == "cr" else job.country
         kept.append(job.model_copy(update={"location_match": match, "country": country}))
     return kept
+
+
+def _open_to_latam(job: Job, words: list[str], text: str) -> bool:
+    """Mentions Latin America and is not on-site or hybrid."""
+    # Many boards never say "Remote", so only an on-site or hybrid job is left out.
+    not_in_office = job.remote_type in ("remote", "unknown")
+    return not_in_office and ("latam" in words or "latin america" in text)
 
 
 def _words(location: str | None) -> list[str]:

@@ -57,8 +57,18 @@ def test_country_from_api_cr_wins_over_text():
     assert classify_location(make_job("Bogotá", country="CR")) == "cr"
 
 
-def test_country_from_api_other_is_discarded():
-    assert classify_location(make_job("Remote - LATAM", "remote", country="BR")) is None
+@pytest.mark.parametrize(
+    "location, remote_type, country, expected",
+    [
+        ("Any Location, Caribbean and Latin America", "remote", "US", "latam"),
+        ("Remote - LATAM", "remote", "BR", "latam"),
+        ("Latin America", "onsite", "US", None),
+        ("San Jose", "unknown", "US", None),
+        ("Bogotá", "unknown", "BR", None),
+    ],
+)
+def test_country_from_api_other_only_passes_as_latam(location, remote_type, country, expected):
+    assert classify_location(make_job(location, remote_type, country=country)) == expected
 
 
 def test_apply_filter_keeps_matches_and_labels_them():

@@ -152,7 +152,7 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - **Cierre:** si una empresa falla, no se cierra ninguna de sus vacantes. Si responde con cero vacantes y antes tenía abiertas, no se cierran en esa corrida: el reporte lo avisa, y se cierran si la siguiente corrida también devuelve cero.
 - **Reapertura:** si una vacante con `closed_at` vuelve a aparecer, se limpia `closed_at`.
 - **Filtro Costa Rica:** compara palabras completas, sin distinguir tildes ni mayúsculas. Se aplica la primera regla que se cumpla:
-  1. La API trae el país en un campo propio: se usa ese dato.
+  1. La API trae el país en un campo propio: si es CR, entra. Si es otro país, solo entra por la regla 3 (abierta a LATAM); las reglas de "ambigua" no aplican, porque "San Jose" con país US es San José, California.
   2. El texto dice "Costa Rica" o "CR": entra, aunque liste otros lugares.
   3. Menciona LATAM o Latin America y no dice presencial ni híbrida (`remote_type` es `remote` o `unknown`): entra. Los países que la acompañen no importan.
   4. Menciona otro país o estado ("San Jose, CA", "Cartago, Colombia"): se descarta.

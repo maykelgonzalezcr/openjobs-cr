@@ -175,3 +175,39 @@ def test_skipped_company_records_nothing(conn, raw, tmp_path, waits):
     run_all([recruitee], client_by_token(raw, []), conn, tmp_path, TODAY)
 
     assert run_rows(conn) == []
+
+
+DAY_3 = datetime(2026, 12, 22, 12, 0, tzinfo=UTC)
+EMPTY = {"jobs": []}
+
+
+def open_job_count(conn: sqlite3.Connection) -> int:
+    return conn.execute("SELECT COUNT(*) FROM jobs WHERE closed_at IS NULL").fetchone()[0]
+
+
+def test_first_empty_response_closes_nothing(conn, raw, tmp_path, waits):
+    run_all([EBANX], fake_client(raw), conn, tmp_path, TODAY)
+
+    run_all([EBANX], fake_client(EMPTY), conn, tmp_path, TOMORROW)
+
+    assert open_job_count(conn) == 1
+
+
+def test_second_empty_response_closes_jobs(conn, raw, tmp_path, waits):
+    run_all([EBANX], fake_client(raw), conn, tmp_path, TODAY)
+    run_all([EBANX], fake_client(EMPTY), conn, tmp_path, TOMORROW)
+
+    run_all([EBANX], fake_client(EMPTY), conn, tmp_path, DAY_3)
+
+    closed_at = conn.execute("SELECT closed_at FROM jobs").fetchone()[0]
+    assert closed_at == DAY_3.isoformat()
+
+
+def test_answer_without_cr_jobs_closes_at_once(conn, raw, tmp_path, waits):
+    run_all([EBANX], fake_client(raw), conn, tmp_path, TODAY)
+    others = {**raw, "jobs": [j for j in raw["jobs"] if j["location"]["name"] != "Costa Rica"]}
+
+    run_all([EBANX], fake_client(others), conn, tmp_path, TOMORROW)
+
+    assert len(others["jobs"]) == 3
+    assert open_job_count(conn) == 0

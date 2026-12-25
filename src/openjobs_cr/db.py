@@ -141,6 +141,20 @@ def record_run(conn: sqlite3.Connection, run: CompanyRun) -> None:
         conn.execute(INSERT_RUN, row)
 
 
+LAST_FETCHED = """
+SELECT jobs_fetched FROM runs
+WHERE company_id = ? AND status = 'ok'
+ORDER BY id DESC
+LIMIT 1
+"""
+
+
+def last_fetched(conn: sqlite3.Connection, company_id: int) -> int | None:
+    """How many jobs the company's last successful run fetched; None if it never ran."""
+    row = conn.execute(LAST_FETCHED, (company_id,)).fetchone()
+    return row[0] if row else None
+
+
 def _job_row(job: Job, company_id: int, now: datetime) -> dict:
     """Turn a Job into the named parameters of UPSERT_JOB."""
     return {

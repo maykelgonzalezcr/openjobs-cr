@@ -17,7 +17,14 @@ from openjobs_cr.connectors.smartrecruiters import (
     fetch_smartrecruiters,
     normalize_smartrecruiters,
 )
-from openjobs_cr.db import close_missing, init_db, record_run, save_jobs, upsert_company
+from openjobs_cr.db import (
+    close_missing,
+    init_db,
+    last_fetched,
+    record_run,
+    save_jobs,
+    upsert_company,
+)
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, CompanyRun, Job
 
@@ -61,7 +68,9 @@ def run_company(
     company_id = upsert_company(conn, company)
     saved = save_jobs(conn, kept, company_id, now)
     # Only reached when the fetch worked: a failing company closes nothing.
-    close_missing(conn, company_id, now)
+    # An empty answer may be a glitch, so jobs close only on the second one in a row.
+    if fetched or last_fetched(conn, company_id) == 0:
+        close_missing(conn, company_id, now)
     return CompanyRun(
         run_id=now.isoformat(),
         company_id=company_id,

@@ -136,6 +136,7 @@ CREATE TABLE runs (
 ### 5.2.1 Fuentes y empresas (diseño para V2)
 Hoy `Company` mezcla dos cosas: quién contrata (`name`) y de dónde se lee (`ats`, `token`). Funciona porque cada empresa tiene su propio tablero, pero una bolsa de trabajo (job board) trae muchas empresas en una llamada. En V2, con el primer job board:
 - `config/companies.yaml` pasa a `config/sources.yaml`, organizado por fuente.
+- El campo `token` se renombra (por ejemplo, `source_id`): no es una credencial sino el identificador público del tablero en la URL (Greenhouse lo llama *board token*, Lever *site*, SmartRecruiters *companyIdentifier*), y el nombre confunde.
 - Cada entrada es una unión discriminada de pydantic por `type`: `ats` (exige `company` y `token`; `source` es greenhouse, lever, workday…) o `job_board` (sin token de empresa; `source` es getonboard, remotive…; parámetros como `query`). El tipo decide qué campos son obligatorios, así que no se puede guardar una combinación inconsistente.
 - La tabla `companies` queda solo como “quién contrata” y se llena desde la configuración y desde los datos. `jobs.source` sigue diciendo de qué fuente vino cada vacante.
 - Hace falta deduplicar la misma vacante entre fuentes: `UNIQUE(source, source_job_id)` solo evita duplicados dentro de una fuente.

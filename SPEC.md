@@ -39,7 +39,7 @@ Antes de empezar, la corrida diaria descarga el `.db` más reciente (ver 5.3). `
 Al final:
 
 7. **Report:** genera `reports/{fecha}.md` con las vacantes nuevas, las cerradas, el conteo de ubicaciones ambiguas y las empresas con error. El top por encaje llega en V2.
-8. **Export:** genera el JSON público que lee la página web. Por vacante incluye solo título, empresa, ubicación, `location_match`, fecha y `url` de la publicación original; nunca `description_text`. Desde V2 puede incluir las habilidades detectadas.
+8. **Export:** genera el JSON público que lee la página web. Se escribe en `web/jobs.json` (archivo generado, fuera de git). Por vacante incluye solo título, empresa, ubicación, `location_match`, `remote_type` (filtro de modalidad en la web), `published_at` (cuándo la publicó la empresa; puede faltar), `first_seen` (cuándo la vimos; siempre existe) y `url` de la publicación original; nunca `description_text`. Orden: las más recientes primero. Desde V2 puede incluir las habilidades detectadas.
 9. **Guardar:** la corrida diaria sube el `.db` actualizado (ver 5.3) y publica la página.
 
 Si una empresa falla, se registra el error y el pipeline sigue con la siguiente. Una sola empresa nunca tumba la corrida.

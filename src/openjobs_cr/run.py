@@ -25,6 +25,7 @@ from openjobs_cr.db import (
     save_jobs,
     upsert_company,
 )
+from openjobs_cr.export import build_export, write_export
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, CompanyRun, Job
 from openjobs_cr.report import COSTA_RICA, build_report, write_report
@@ -36,6 +37,7 @@ CONFIG_PATH = Path("config/companies.yaml")
 DB_PATH = Path("data/openjobs.db")
 RAW_DIR = Path("data/raw")
 REPORTS_DIR = Path("reports")
+EXPORT_PATH = Path("web/jobs.json")
 PAUSE_SECONDS = 1  # between companies, to be polite with the APIs
 
 # Which functions handle each recruiting system. Add a line per new connector.
@@ -135,6 +137,7 @@ def main() -> None:
     with make_client() as client:
         summary = run_all(load_companies(CONFIG_PATH), client, conn, RAW_DIR, now)
     report = build_report(conn, now.isoformat())
+    write_export(build_export(conn, now), EXPORT_PATH)
     conn.close()
     for name, result in summary.items():
         print(f"{name}: {result}")

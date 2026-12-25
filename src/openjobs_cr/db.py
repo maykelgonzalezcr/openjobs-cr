@@ -4,7 +4,7 @@ import sqlite3
 from collections.abc import Iterable
 from datetime import datetime
 
-from openjobs_cr.models import Company, Job
+from openjobs_cr.models import Company, CompanyRun, Job
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (
@@ -119,6 +119,26 @@ def close_missing(conn: sqlite3.Connection, company_id: int, now: datetime) -> i
     with conn:
         cursor = conn.execute(CLOSE_MISSING, params)
     return cursor.rowcount
+
+
+INSERT_RUN = """
+INSERT INTO runs (
+  run_id, company_id, started_at, finished_at,
+  jobs_fetched, jobs_kept, jobs_saved, status, error
+) VALUES (
+  :run_id, :company_id, :started_at, :finished_at,
+  :jobs_fetched, :jobs_kept, :jobs_saved, :status, :error
+)
+"""
+
+
+def record_run(conn: sqlite3.Connection, run: CompanyRun) -> None:
+    """Save what happened with one company in this run."""
+    row = run.model_dump()
+    row["started_at"] = run.started_at.isoformat()
+    row["finished_at"] = run.finished_at.isoformat()
+    with conn:
+        conn.execute(INSERT_RUN, row)
 
 
 def _job_row(job: Job, company_id: int, now: datetime) -> dict:

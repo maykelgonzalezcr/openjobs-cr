@@ -51,3 +51,17 @@ class Job(BaseModel):
         if value is None:
             return None
         return value.astimezone(UTC)
+
+
+class CompanyRun(BaseModel):
+    """What happened with one company in one run: a row of the runs table."""
+
+    run_id: str  # shared by every company of the same run
+    company_id: int
+    started_at: datetime
+    finished_at: datetime
+    jobs_fetched: int | None = None  # valid jobs the API returned
+    jobs_kept: int | None = None  # after the location filter
+    jobs_saved: int | None = None
+    status: Literal["ok", "error"]
+    error: str | None = None

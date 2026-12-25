@@ -17,9 +17,9 @@ from openjobs_cr.connectors.smartrecruiters import (
     fetch_smartrecruiters,
     normalize_smartrecruiters,
 )
-from openjobs_cr.db import close_missing, init_db, save_jobs, upsert_company
+from openjobs_cr.db import close_missing, init_db, record_run, save_jobs, upsert_company
 from openjobs_cr.filters import apply_filter
-from openjobs_cr.models import Company, Job
+from openjobs_cr.models import Company, CompanyRun, Job
 
 Fetch = Callable[[str, httpx.Client], dict | list]
 Normalize = Callable[[dict | list, Company], list[Job]]
@@ -50,17 +50,28 @@ def make_client() -> httpx.Client:
 
 def run_company(
     company: Company, client: httpx.Client, conn: sqlite3.Connection, raw_dir: Path, now: datetime
-) -> int:
-    """Process one company end to end and return how many jobs were saved."""
+) -> CompanyRun:
+    """Process one company end to end and return what happened."""
+    started_at = datetime.now(UTC)
     fetch, normalize = CONNECTORS[company.ats]
     raw = fetch(company.token, client)
     _save_raw(raw, raw_dir / now.date().isoformat() / company.ats / f"{company.token}.json")
-    jobs = apply_filter(normalize(raw, company))
+    fetched = normalize(raw, company)
+    kept = apply_filter(fetched)
     company_id = upsert_company(conn, company)
-    saved = save_jobs(conn, jobs, company_id, now)
+    saved = save_jobs(conn, kept, company_id, now)
     # Only reached when the fetch worked: a failing company closes nothing.
     close_missing(conn, company_id, now)
-    return saved
+    return CompanyRun(
+        run_id=now.isoformat(),
+        company_id=company_id,
+        started_at=started_at,
+        finished_at=datetime.now(UTC),
+        jobs_fetched=len(fetched),
+        jobs_kept=len(kept),
+        jobs_saved=saved,
+        status="ok",
+    )
 
 
 def _save_raw(raw: dict | list, path: Path) -> None:
@@ -86,10 +97,21 @@ def run_all(
         if fetched_before:
             time.sleep(PAUSE_SECONDS)
         fetched_before = True
+        started_at = datetime.now(UTC)
         try:
-            summary[company.name] = run_company(company, client, conn, raw_dir, now)
+            run = run_company(company, client, conn, raw_dir, now)
+            summary[company.name] = run.jobs_saved
         except httpx.HTTPError as error:
+            run = CompanyRun(
+                run_id=now.isoformat(),
+                company_id=upsert_company(conn, company),
+                started_at=started_at,
+                finished_at=datetime.now(UTC),
+                status="error",
+                error=str(error),
+            )
             summary[company.name] = f"error: {error}"
+        record_run(conn, run)
     return summary
 
 

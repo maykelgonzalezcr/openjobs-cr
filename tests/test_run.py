@@ -38,10 +38,10 @@ def fake_client(body: dict) -> httpx.Client:
 
 
 def test_run_company_saves_only_costa_rica_jobs(conn, raw, tmp_path):
-    saved = run_company(EBANX, fake_client(raw), conn, tmp_path, TODAY)
+    run = run_company(EBANX, fake_client(raw), conn, tmp_path, TODAY)
 
     rows = conn.execute("SELECT location_raw, location_match FROM jobs").fetchall()
-    assert saved == 1
+    assert run.jobs_saved == 1
     assert rows == [("Costa Rica", "cr")]
 
 
@@ -130,3 +130,48 @@ def test_failed_fetch_closes_nothing(conn, raw, tmp_path, waits):
 
     open_jobs = conn.execute("SELECT COUNT(*) FROM jobs WHERE closed_at IS NULL").fetchone()[0]
     assert open_jobs == 1
+
+
+def run_rows(conn: sqlite3.Connection) -> list[sqlite3.Row]:
+    """Every row of the runs table, readable by column name."""
+    conn.row_factory = sqlite3.Row
+    return conn.execute("SELECT * FROM runs ORDER BY id").fetchall()
+
+
+def test_successful_company_records_run(conn, raw, tmp_path, waits):
+    run_all([EBANX], client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    [row] = run_rows(conn)
+    assert row["run_id"] == TODAY.isoformat()
+    assert row["status"] == "ok"
+    assert (row["jobs_fetched"], row["jobs_kept"], row["jobs_saved"]) == (4, 1, 1)
+    assert row["error"] is None
+    assert row["started_at"] <= row["finished_at"]
+
+
+def test_failed_company_records_error(conn, raw, tmp_path, waits):
+    broken = Company(name="Broken", ats="greenhouse", token="broken")
+
+    run_all([broken], client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    [row] = run_rows(conn)
+    assert row["status"] == "error"
+    assert "404" in row["error"]
+    assert (row["jobs_fetched"], row["jobs_kept"], row["jobs_saved"]) == (None, None, None)
+
+
+def test_rows_of_one_run_share_run_id(conn, raw, tmp_path, waits):
+    other = Company(name="Other", ats="greenhouse", token="other")
+
+    run_all([EBANX, other], client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    assert {row["run_id"] for row in run_rows(conn)} == {TODAY.isoformat()}
+    assert len(run_rows(conn)) == 2
+
+
+def test_skipped_company_records_nothing(conn, raw, tmp_path, waits):
+    recruitee = Company(name="First Factory", ats="recruitee", token="firstfactory")
+
+    run_all([recruitee], client_by_token(raw, []), conn, tmp_path, TODAY)
+
+    assert run_rows(conn) == []

@@ -27,6 +27,7 @@ from openjobs_cr.db import (
 )
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, CompanyRun, Job
+from openjobs_cr.report import COSTA_RICA, build_report, write_report
 
 Fetch = Callable[[str, httpx.Client], dict | list]
 Normalize = Callable[[dict | list, Company], list[Job]]
@@ -34,6 +35,7 @@ Normalize = Callable[[dict | list, Company], list[Job]]
 CONFIG_PATH = Path("config/companies.yaml")
 DB_PATH = Path("data/openjobs.db")
 RAW_DIR = Path("data/raw")
+REPORTS_DIR = Path("reports")
 PAUSE_SECONDS = 1  # between companies, to be polite with the APIs
 
 # Which functions handle each recruiting system. Add a line per new connector.
@@ -129,11 +131,14 @@ def main() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     init_db(conn)
+    now = datetime.now(UTC)
     with make_client() as client:
-        summary = run_all(load_companies(CONFIG_PATH), client, conn, RAW_DIR, datetime.now(UTC))
+        summary = run_all(load_companies(CONFIG_PATH), client, conn, RAW_DIR, now)
+    report = build_report(conn, now.isoformat())
     conn.close()
     for name, result in summary.items():
         print(f"{name}: {result}")
+    print(f"Report: {write_report(report, REPORTS_DIR, now.astimezone(COSTA_RICA).date())}")
 
 
 if __name__ == "__main__":

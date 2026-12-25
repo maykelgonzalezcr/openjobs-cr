@@ -144,3 +144,14 @@ def test_write_report_creates_dated_file(tmp_path):
 
     assert path == tmp_path / "reports" / "2026-12-25.md"
     assert path.read_text(encoding="utf-8") == "# Report\n"
+
+
+def test_error_shows_only_first_line(conn):
+    company_id = upsert_company(conn, EBANX)
+    error = "Client error '404 Not Found'\nFor more information check: https://example.com"
+    record_run(conn, make_run(company_id, status="error", error=error, jobs_fetched=None))
+
+    errors = section(build_report(conn, RUN_ID), "Companies with errors")
+
+    assert "- EBANX: Client error '404 Not Found'\n" in errors
+    assert "For more information" not in errors

@@ -71,7 +71,8 @@ def build_report(conn: sqlite3.Connection, run_id: str) -> str:
         f"**Inconsistent counts:** {name} kept {kept} jobs but saved {saved}."
         for name, kept, saved in conn.execute(INCONSISTENT, params)
     ]
-    errors = [f"{name}: {error}" for name, error in conn.execute(ERRORS, params)]
+    # A second line would break the Markdown list; runs keeps the full message.
+    errors = [f"{name}: {error.splitlines()[0]}" for name, error in conn.execute(ERRORS, params)]
 
     run_time = datetime.fromisoformat(run_id).astimezone(COSTA_RICA)
     by_match = " · ".join(f"{match} {open_by_match.get(match, 0)}" for match in MATCHES)

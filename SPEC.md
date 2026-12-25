@@ -200,9 +200,12 @@ Si el `.db` no se puede descargar, la corrida falla; nunca empieza con una base 
 - [ ] Una persona que no soy yo lo puede correr siguiendo el README.
 - [ ] Puedo explicar cada archivo sin ayuda.
 
-## 11. Decisiones abiertas
-- Nombre final del proyecto (hoy: OpenJobs CR; ya existen otros proyectos llamados "openjobs", incluido un paquete en PyPI).
-- Si el reporte Markdown diario también se publica o queda solo como artefacto de la corrida (la página web sí se publica).
+## 11. Decisiones
+**Tomadas:**
+- Nombre: `openjobs-cr` (repo público en GitHub). Ya existen otros proyectos llamados "openjobs"; el sufijo lo distingue.
+- El reporte Markdown diario es privado: vive en el repo de datos junto a la base. Trae errores y ubicaciones ambiguas, que son ruido para el público; lo público es la página web.
+
+**Abiertas:**
 - Cómo calcular el encaje con mi perfil (V2).
 
 ## 12. Stack

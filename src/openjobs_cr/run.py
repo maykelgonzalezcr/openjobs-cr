@@ -17,7 +17,7 @@ from openjobs_cr.connectors.smartrecruiters import (
     fetch_smartrecruiters,
     normalize_smartrecruiters,
 )
-from openjobs_cr.db import init_db, save_jobs, upsert_company
+from openjobs_cr.db import close_missing, init_db, save_jobs, upsert_company
 from openjobs_cr.filters import apply_filter
 from openjobs_cr.models import Company, Job
 
@@ -57,7 +57,10 @@ def run_company(
     _save_raw(raw, raw_dir / now.date().isoformat() / company.ats / f"{company.token}.json")
     jobs = apply_filter(normalize(raw, company))
     company_id = upsert_company(conn, company)
-    return save_jobs(conn, jobs, company_id, now)
+    saved = save_jobs(conn, jobs, company_id, now)
+    # Only reached when the fetch worked: a failing company closes nothing.
+    close_missing(conn, company_id, now)
+    return saved
 
 
 def _save_raw(raw: dict | list, path: Path) -> None:

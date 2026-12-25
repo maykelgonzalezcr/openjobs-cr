@@ -77,7 +77,8 @@ ON CONFLICT (source, source_job_id) DO UPDATE SET
   department = excluded.department,
   published_at = excluded.published_at,
   location_match = excluded.location_match,
-  last_seen = excluded.last_seen
+  last_seen = excluded.last_seen,
+  closed_at = NULL  -- a job that shows up again is open again
 """
 
 
@@ -99,6 +100,24 @@ def save_jobs(conn: sqlite3.Connection, jobs: Iterable[Job], company_id: int, no
     rows = [_job_row(job, company_id, now) for job in jobs]
     with conn:
         cursor = conn.executemany(UPSERT_JOB, rows)
+    return cursor.rowcount
+
+
+# save_jobs just stamped last_seen = now on every job it received,
+# so an open job with an older last_seen did not come in this run.
+CLOSE_MISSING = """
+UPDATE jobs SET closed_at = :now
+WHERE company_id = :company_id
+  AND closed_at IS NULL
+  AND last_seen < :now
+"""
+
+
+def close_missing(conn: sqlite3.Connection, company_id: int, now: datetime) -> int:
+    """Close the company's open jobs that were not saved at `now`; return how many."""
+    params = {"company_id": company_id, "now": now.isoformat()}
+    with conn:
+        cursor = conn.execute(CLOSE_MISSING, params)
     return cursor.rowcount
 
 

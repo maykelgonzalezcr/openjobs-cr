@@ -14,6 +14,7 @@ from openjobs_cr.run import load_companies, make_client, run_all, run_company
 FIXTURE = Path(__file__).parent / "fixtures" / "greenhouse_ebanx.json"
 EBANX = Company(name="EBANX", ats="greenhouse", token="ebanx")
 TODAY = datetime(2026, 12, 20, 12, 0, tzinfo=UTC)
+TOMORROW = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
 
 
 @pytest.fixture
@@ -118,3 +119,14 @@ def test_companies_without_connector_are_skipped(conn, raw, tmp_path, waits):
 
     assert summary == {"First Factory": "skipped"}
     assert requests == []
+
+
+def test_failed_fetch_closes_nothing(conn, raw, tmp_path, waits):
+    run_company(EBANX, fake_client(raw), conn, tmp_path, TODAY)
+    failing = httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(500)))
+
+    with pytest.raises(httpx.HTTPStatusError):
+        run_company(EBANX, failing, conn, tmp_path, TOMORROW)
+
+    open_jobs = conn.execute("SELECT COUNT(*) FROM jobs WHERE closed_at IS NULL").fetchone()[0]
+    assert open_jobs == 1
